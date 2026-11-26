@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FiMenu, FiMoon, FiSun } from 'react-icons/fi';
 
-const items = [['Work', '/projects/'], ['Experience', '/experience/'], ['About', '/about/'], ['Publications', '/publications/'], ['Resume', '/resume/']] as const;
+const items = [['Home', '/'], ['Work', '/projects/'], ['Experience', '/experience/'], ['About', '/about/'], ['Publications', '/publications/'], ['Resume', '/resume/']] as const;
 const extra = [['Contact', '/contact/']] as const;
 const preferences = [['dark', 'Dark'], ['light', 'Light'], ['system', 'System']] as const;
 type Theme = (typeof preferences)[number][0];
@@ -65,7 +65,7 @@ export function SiteHeader() {
   function links(entries: ReadonlyArray<readonly [string, string]>) {
     return entries.map(([name, href]) => {
       const current = pathname.replace(/\/$/, '') === href.slice(0, -1);
-      const active = current || pathname.startsWith(href);
+      const active = current || (href !== '/' && pathname.startsWith(href));
       return <Link key={href} href={href} aria-current={current ? 'page' : undefined} className={active ? 'active' : undefined} onClick={() => {
         if (menu.current) menu.current.open = false;
       }}>{name}</Link>;

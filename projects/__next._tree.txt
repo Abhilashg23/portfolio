@@ -1,5 +1,5 @@
-:HL["/portfolio/_next/static/chunks/0_ux8n0g53mua.css","style"]
+:HL["/portfolio/_next/static/chunks/1o09m67x2azm4.css","style"]
 :HL["/portfolio/fonts/inter.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
-0:{"b":"dl96HHQk7xZxOo1bVr5ah","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"qUv_0mBYZrYr9fn5XLcTg","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

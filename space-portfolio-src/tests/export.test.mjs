@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 const out = resolve('out');
 const base = '/portfolio/';
@@ -9,7 +10,7 @@ const origin = 'https://abhilashg23.github.io';
 const routes = [
   '', 'about/', 'experience/', 'projects/', 'publications/', 'resume/', 'contact/',
   ...['aws-lms-deployment', 'careeros', 'smart-campus', 'firewall-configuration',
-    'vehicle-routing-research', 'drone-network-security', 'leaf-disease-detection', 'talentiq', 'edu-morph', 'iot-smart-home', 'ipl-sparse-matrix'].map(slug => 'projects/' + slug + '/'),
+    'vehicle-routing-research', 'drone-network-security', 'planetary-defense-early-warning', 'leaf-disease-detection', 'talentiq', 'edu-morph', 'iot-smart-home', 'ipl-sparse-matrix'].map(slug => 'projects/' + slug + '/'),
 ];
 
 function exportedFile(pathname) {
@@ -24,6 +25,9 @@ for (const route of routes) {
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
     assert.ok(html.includes('rel="canonical" href="' + origin + base + route + '"'));
     assert.ok(html.includes('id="main-content"'));
+    const returnLink = /<a[^>]*class="[^"]*home-return[^"]*"[^>]*href="\/portfolio\/"[^>]*>/;
+    if (route) assert.match(html, returnLink);
+    else assert.doesNotMatch(html, returnLink);
     for (const match of html.matchAll(/<(?:a|link|source|img|script)\s[^>]*?(?:href|src|srcSet)="(\/[^"]+)"/g)) {
       for (const candidate of match[1].split(', ')) {
         const target = new URL(candidate.split(' ')[0].replaceAll('&amp;', '&'), origin);
@@ -66,4 +70,53 @@ test('removed project pages and sitemap entries are absent', () => {
     assert.ok(!sitemap.includes(slug));
     assert.ok(!listing.includes(slug));
   }
+});
+
+test('confirmed BCA grade and new portrait are published in the local export', () => {
+  for (const route of ['about/', 'resume/']) {
+    const html = readFileSync(exportedFile(base + route), 'utf8');
+    assert.match(html, /7\.32/);
+    assert.doesNotMatch(html, /7\.44/);
+  }
+  for (const route of ['', 'about/']) {
+    const html = readFileSync(exportedFile(base + route), 'utf8');
+    assert.match(html, /<img[^>]+abhilash-green-760\.webp/);
+    assert.match(html, /abhilash-green-400\.webp/);
+    assert.doesNotMatch(html, /abhilash-portrait/);
+  }
+  assert.deepEqual(readdirSync(join(out, 'images/profile')).sort(),
+    ['abhilash-green-400.webp', 'abhilash-green-760.webp']);
+  assert.match(readFileSync(join(out, '404.html'), 'utf8'), /class="[^"]*home-return[^"]*" href="\/portfolio\/"/);
+});
+
+test('research and technical writing link to their published records', () => {
+  const html = readFileSync(exportedFile(base + 'publications/'), 'utf8');
+  for (const href of [
+    'https://doi.org/10.5281/zenodo.15763791',
+    'https://zenodo.org/records/15763791',
+    'https://medium.com/system-weakness/log4j-the-little-bug-with-a-big-bite-7ea2a800b569',
+    'https://medium.com/@abhilashg9113',
+  ]) assert.ok(html.includes('href="' + href + '"'), href);
+});
+
+test('first paint uses the persisted dark, light or system theme', () => {
+  const script = readFileSync(join(out, 'theme.js'), 'utf8');
+  for (const preference of ['dark', 'light', 'system', 'invalid', null]) {
+    const dataset = {};
+    runInNewContext(script, {
+      document: { documentElement: { dataset } },
+      localStorage: { getItem: key => key === 'portfolio-theme' ? preference : null },
+    });
+    assert.equal(dataset.themePreference,
+      ['dark', 'light', 'system'].includes(preference) ? preference : undefined);
+  }
+});
+
+test('experience marker CSS targets only primary timeline entries', () => {
+  const html = readFileSync(exportedFile(base + 'experience/'), 'utf8');
+  assert.equal((html.match(/<li class="timeline-entry">/g) ?? []).length, 2);
+  const styles = [...html.matchAll(/href="(\/portfolio\/[^"]+\.css)"/g)]
+    .map(([, href]) => readFileSync(exportedFile(href), 'utf8')).join('');
+  assert.match(styles, /\.timeline\s*>\s*\.timeline-entry::?before/);
+  assert.doesNotMatch(styles, /\.timeline\s+li::?before/);
 });

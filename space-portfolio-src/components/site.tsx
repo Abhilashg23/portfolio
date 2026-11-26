@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiMail, FiMapPin, FiBriefcase, FiCalendar, FiTool } from 'react-icons/fi';
+import { FiArrowDown, FiArrowLeft, FiArrowRight, FiArrowUpRight, FiMail, FiMapPin, FiGlobe, FiBriefcase, FiCalendar, FiTool } from 'react-icons/fi';
 import { SiGithub, SiLeetcode, SiMedium, SiPython, SiDocker, SiKubernetes, SiGit, SiLinux, SiPostgresql, SiDjango, SiNginx, SiTensorflow, SiFlask, SiGunicorn } from 'react-icons/si';
 import { FaLinkedinIn } from 'react-icons/fa';
 import { FaAws } from 'react-icons/fa6';
 import { LuBriefcaseBusiness, LuCalendarCheck, LuGraduationCap, LuLayers } from 'react-icons/lu';
 import { asset, experience, profile, resume, social } from '@/content/profile';
 import { articles, publication, research } from '@/content/publications';
-import { projectPath, projects } from '@/content/projects';
+import { featuredProjects, projectPath, projects } from '@/content/projects';
 import { ArchitectureDiagram } from './diagrams';
 import { CopyButton } from './copy-button';
 
@@ -16,7 +16,7 @@ const icons = { GitHub: SiGithub, LinkedIn: FaLinkedinIn, Medium: SiMedium, Leet
 export function SocialLinks({ labeled = false }: { labeled?: boolean }) {
   return <ul className={labeled ? 'social labeled' : 'social'} aria-label="Professional links">{Object.entries(social).map(([label, href]) => {
     const Icon = icons[label as keyof typeof icons];
-    return <li key={label}><a href={href} aria-label={label}><Icon aria-hidden="true" />{labeled && <span>{label}</span>}</a></li>;
+    return <li key={label}><a href={href} aria-label={label} title={label} rel={href.startsWith('https:') ? 'noopener noreferrer' : undefined}><Icon aria-hidden="true" />{labeled && <span>{label}</span>}</a></li>;
   })}</ul>;
 }
 
@@ -26,10 +26,10 @@ export function ResumeButton({ primary = false, label = 'Download Resume' }: { p
 
 export function ProfilePortrait({ priority = false }: { priority?: boolean }) {
   return <picture className="portrait">
-    <img src={asset('/images/profile/abhilash-portrait.webp')}
-      srcSet={asset('/images/profile/abhilash-portrait-small.webp') + ' 400w, ' + asset('/images/profile/abhilash-portrait.webp') + ' 720w'}
-      sizes={priority ? '(max-width: 680px) 158px, (max-width: 1024px) 33vw, 380px' : '(max-width: 680px) 160px, 260px'}
-      alt="Abhilash G smiling in a white polo shirt and black cap" width="720" height="923"
+    <img src={asset('/images/profile/abhilash-green-760.webp')}
+      srcSet={asset('/images/profile/abhilash-green-400.webp') + ' 400w, ' + asset('/images/profile/abhilash-green-760.webp') + ' 760w'}
+      sizes={priority ? '(max-width: 680px) 158px, (max-width: 1024px) 33vw, 370px' : '(max-width: 680px) 160px, 260px'}
+      alt="Abhilash G smiling in a light green collared shirt" width="760" height="1013"
       loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
   </picture>;
 }
@@ -37,7 +37,7 @@ export function ProfilePortrait({ priority = false }: { priority?: boolean }) {
 export function Hero() {
   return <section className="hero" aria-labelledby="hero-name">
     <div className="hero-copy">
-      <p className="availability"><span aria-hidden="true" />Open to opportunities</p>
+      <p className="availability"><span aria-hidden="true" />Open to global opportunities</p>
       <h1 id="hero-name">{profile.name}.</h1>
       <p className="headline">{profile.headline}</p>
       <p className="focus">{profile.focus}</p>
@@ -46,8 +46,8 @@ export function Hero() {
         <Link className="button primary" href="/projects/">Explore my work <FiArrowUpRight aria-hidden="true" /></Link>
         <ResumeButton label="Resume" />
       </div>
-      <div className="hero-meta"><SocialLinks /><span className="location"><FiMapPin aria-hidden="true" />{profile.location}</span></div>
-      <p className="relocation">{profile.relocation}</p>
+      <div className="hero-meta"><SocialLinks /><span className="location"><FiMapPin aria-hidden="true" />Based in {profile.location}</span></div>
+      <p className="relocation"><FiGlobe aria-hidden="true" />{profile.relocation}</p>
     </div>
     <div className="hero-portrait"><ProfilePortrait priority /></div>
   </section>;
@@ -58,7 +58,7 @@ export function SectionHeading({ title, href, action }: { title: string; href?: 
 }
 
 export function PageIntro({ label, title, children }: { label?: string; title: string; children?: ReactNode }) {
-  return <div className="page-intro">{label && <p className="eyebrow">{label}</p>}<h1>{title}</h1>{children && <div className="intro">{children}</div>}</div>;
+  return <div className="page-intro"><Link className="text-link home-return" href="/"><FiArrowLeft aria-hidden="true" /> Back to Home</Link>{label && <p className="eyebrow">{label}</p>}<h1>{title}</h1>{children && <div className="intro">{children}</div>}</div>;
 }
 
 const techIcons = {
@@ -71,7 +71,7 @@ export function Stats() {
   const metrics = [
     { value: profile.cgpa, label: 'MCA CGPA', Icon: LuGraduationCap },
     { value: experience.length, label: 'Internships', Icon: LuBriefcaseBusiness },
-    { value: projects.length >= 5 ? '5+' : projects.length, label: 'Projects', Icon: LuLayers },
+    { value: projects.length >= 10 ? '10+' : projects.length, label: 'Projects', Icon: LuLayers },
     { value: profile.graduation, label: 'Graduated', Icon: LuCalendarCheck },
   ];
   return <dl className="stats">{metrics.map(({ value, label, Icon }) => (
@@ -88,7 +88,7 @@ export function Tags({ values }: { values: readonly string[] }) {
 }
 
 export function ProjectGrid({ selected = false }: { selected?: boolean }) {
-  return <div className="grid project-grid">{(selected ? projects.slice(0, 2) : projects).map(project => (
+  return <div className="grid project-grid">{(selected ? featuredProjects : projects).map(project => (
     <article className="card project" key={project.slug}>
       <ArchitectureDiagram kind={project.visual} />
       <div className="card-body">
@@ -130,8 +130,8 @@ export function ResearchCard({ full = false }: { full?: boolean }) {
     {full && <p>{research.affiliation}</p>}
     <p>{research.description}</p>
     {full && <Tags values={research.keywords} />}
-    <div className="card-links"><a href={research.href} className="text-link">Read Paper <FiArrowUpRight aria-hidden="true" /></a>
-      {full && <><a className="text-link" href={research.record}>View on Zenodo</a><a className="text-link" href={research.allVersions}>All versions</a><CopyButton label="Copy DOI" value={research.doi} /><CopyButton label="Copy Citation" value={research.authors.join(" and ") + " (2025). " + research.title + ". Zenodo. " + research.href} /></>}
+    <div className="card-links"><a href={research.record} className="text-link">Read Research Paper <FiArrowUpRight aria-hidden="true" /></a>
+      {full && <><a className="text-link" href={research.href}>View DOI</a><a className="text-link" href={research.allVersions}>All versions</a><CopyButton label="Copy DOI" value={research.doi} /><CopyButton label="Copy Citation" value={research.authors.join(" and ") + " (2025). " + research.title + ". Zenodo. " + research.href} /></>}
     </div>
     <p className="metadata doi">DOI {research.doi}</p>
   </article>;

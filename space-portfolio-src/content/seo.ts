@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { profile, url } from './profile';
 
-export const homeTitle = 'Abhilash G | Cloud Engineer, DevOps, SRE & Cybersecurity';
-export const homeDescription = 'Portfolio of Abhilash G, an MCA Cybersecurity graduate with hands-on experience in AWS infrastructure, DevOps, backend engineering, software development and academic research.';
+export const homeTitle = 'Abhilash G. | Cloud Engineering, DevOps, SRE & Cybersecurity';
+export const homeDescription = 'MCA Cybersecurity graduate based in Bengaluru, India, with hands-on experience in AWS infrastructure, DevOps, backend engineering and secure systems. Open to global engineering opportunities and international relocation.';
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
   const canonical = url(path);

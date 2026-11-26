@@ -88,6 +88,17 @@ export const projects: Project[] = [
       ['Defensive considerations', 'Keep device control on a trusted network segment, limit access to that segment, and monitor for unexpected control traffic. Authenticated command handling would make controller identity verifiable.'],
     ],
   },
+  {
+    slug: 'planetary-defense-early-warning', title: 'Planetary Defense Early Warning System',
+    category: 'Applied machine learning · Internship', status: 'Internship project',
+    summary: 'A machine learning internship project that brought data preparation and model development together with a Flask interface.',
+    stack: ['Python', 'TensorFlow', 'Flask'], visual: ['Prepared data', 'TensorFlow model', 'Flask interface'],
+    sections: [
+      ['Project overview', 'I worked on the Planetary Defense Early Warning System during my internship at Hrutha Technologies.'],
+      ['My contribution', 'I prepared data, developed prediction models and integrated them with a Flask interface and backend API.'],
+      ['Model development', 'I explored feature engineering and hyperparameter tuning as part of model development. The conceptual diagram shows the flow from prepared data through model inference to the application interface.'],
+    ],
+  },
   { slug: 'talentiq', title: 'TalentIQ', category: 'Backend Engineering · Applied ML', status: 'Project archive', summary: 'A recruitment analytics application with résumé parsing and candidate analysis.', stack: ['Flask', 'MySQL', 'Scikit-learn'], href: social.GitHub + '/TalentIQ', visual: ['Résumé', 'Flask processing', 'Candidate analysis'], sections: [['Application workflow', 'The archived recruitment analytics application combines résumé parsing with candidate analysis. Its public repository provides the project materials.']] },
   { slug: 'leaf-disease-detection', title: 'Leaf Disease Detection System', category: 'Machine Learning · Computer Vision', status: 'Academic project', summary: 'Developed a TensorFlow CNN for leaf image classification and connected the trained model to a Flask interface for application-level predictions.',
     stack: ['Python', 'TensorFlow', 'CNN', 'Flask'], visual: ['Leaf image', 'TensorFlow CNN', 'Predicted class'], href: social.GitHub + '/leaf-disease-detection',
@@ -103,3 +114,6 @@ export const projects: Project[] = [
 ];
 
 export const projectPath = (slug: string) => '/projects/' + slug + '/';
+
+const featuredOrder = ['aws-lms-deployment', 'careeros', 'smart-campus', 'firewall-configuration', 'drone-network-security', 'planetary-defense-early-warning', 'vehicle-routing-research'];
+export const featuredProjects = featuredOrder.flatMap(slug => projects.filter(project => project.slug === slug));
