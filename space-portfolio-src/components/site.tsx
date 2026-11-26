@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiMail, FiMapPin } from 'react-icons/fi';
-import { SiGithub, SiLeetcode, SiMedium } from 'react-icons/si';
+import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiMail, FiMapPin, FiBriefcase, FiCalendar, FiTool } from 'react-icons/fi';
+import { SiGithub, SiLeetcode, SiMedium, SiPython, SiDocker, SiKubernetes, SiGit, SiLinux, SiPostgresql, SiDjango, SiNginx, SiTensorflow, SiFlask, SiGunicorn } from 'react-icons/si';
 import { FaLinkedinIn } from 'react-icons/fa';
+import { FaAws } from 'react-icons/fa6';
+import { LuBriefcaseBusiness, LuCalendarCheck, LuGraduationCap, LuLayers } from 'react-icons/lu';
 import { asset, experience, profile, resume, social } from '@/content/profile';
 import { articles, publication, research } from '@/content/publications';
 import { projectPath, projects } from '@/content/projects';
@@ -26,7 +28,7 @@ export function ProfilePortrait({ priority = false }: { priority?: boolean }) {
   return <picture className="portrait">
     <img src={asset('/images/profile/abhilash-portrait.webp')}
       srcSet={asset('/images/profile/abhilash-portrait-small.webp') + ' 400w, ' + asset('/images/profile/abhilash-portrait.webp') + ' 720w'}
-      sizes={priority ? '(max-width: 680px) 158px, (max-width: 1024px) 33vw, 360px' : '(max-width: 680px) 160px, 260px'}
+      sizes={priority ? '(max-width: 680px) 158px, (max-width: 1024px) 33vw, 380px' : '(max-width: 680px) 160px, 260px'}
       alt="Abhilash G smiling in a white polo shirt and black cap" width="720" height="923"
       loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
   </picture>;
@@ -59,26 +61,41 @@ export function PageIntro({ label, title, children }: { label?: string; title: s
   return <div className="page-intro">{label && <p className="eyebrow">{label}</p>}<h1>{title}</h1>{children && <div className="intro">{children}</div>}</div>;
 }
 
+const techIcons = {
+  AWS: FaAws, Python: SiPython, Docker: SiDocker, Kubernetes: SiKubernetes,
+  Git: SiGit, GitHub: SiGithub, Linux: SiLinux, PostgreSQL: SiPostgresql, Django: SiDjango, Nginx: SiNginx,
+  TensorFlow: SiTensorflow, Flask: SiFlask, Gunicorn: SiGunicorn,
+};
+
 export function Stats() {
-  return <dl className="stats">{[[profile.cgpa, 'MCA CGPA'], [experience.length, 'Internships'], [profile.graduation, 'Graduated']].map(([value, label]) => (
-    <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+  const metrics = [
+    { value: profile.cgpa, label: 'MCA CGPA', Icon: LuGraduationCap },
+    { value: experience.length, label: 'Internships', Icon: LuBriefcaseBusiness },
+    { value: projects.length >= 5 ? '5+' : projects.length, label: 'Projects', Icon: LuLayers },
+    { value: profile.graduation, label: 'Graduated', Icon: LuCalendarCheck },
+  ];
+  return <dl className="stats">{metrics.map(({ value, label, Icon }) => (
+    <div key={label}><dt>{label}</dt><dd>{value}</dd><Icon aria-hidden="true" /></div>
   ))}</dl>;
 }
 
 export function Tags({ values }: { values: readonly string[] }) {
   if (!values.length) return null;
-  return <ul className="tags">{values.map(value => <li key={value}>{value}</li>)}</ul>;
+  return <ul className="tags">{values.map(value => {
+    const Icon = techIcons[value as keyof typeof techIcons];
+    return <li key={value}>{Icon && <Icon aria-hidden="true" />}{value}</li>;
+  })}</ul>;
 }
 
 export function ProjectGrid({ selected = false }: { selected?: boolean }) {
-  return <div className="grid">{(selected ? projects.slice(0, 2) : projects).map(project => (
+  return <div className="grid project-grid">{(selected ? projects.slice(0, 2) : projects).map(project => (
     <article className="card project" key={project.slug}>
-      {project.visual && <ArchitectureDiagram kind={project.visual} />}
+      <ArchitectureDiagram kind={project.visual} />
       <div className="card-body">
         <div className="project-meta"><span>{project.category}</span><span className="status">{project.status}</span></div>
         <h3>{project.title}</h3><p>{project.summary}</p><Tags values={project.stack} />
         <div className="card-links">
-          {project.sections && <Link href={projectPath(project.slug)} className="text-link" aria-label={'Read case study for ' + project.title}>Read case study <FiArrowRight aria-hidden="true" /></Link>}
+          <Link href={projectPath(project.slug)} className="text-link" aria-label={'View case study for ' + project.title}>View case study <FiArrowRight aria-hidden="true" /></Link>
           {project.href && <a className="text-link" href={project.href} aria-label={'View source for ' + project.title}>{project.href.startsWith(social.GitHub) ? 'GitHub' : 'Research preprint'} <FiArrowUpRight aria-hidden="true" /></a>}
         </div>
       </div>
@@ -87,11 +104,19 @@ export function ProjectGrid({ selected = false }: { selected?: boolean }) {
 }
 
 export function ExperienceTimeline({ compact = false }: { compact?: boolean }) {
-  return <ol className="timeline">{experience.map(item => <li key={item.organisation}>
-    <p className="metadata">{item.period} · {item.location}</p>
-    <h3>{item.role} <span>· {item.organisation}</span></h3>
-    <p>{item.contribution}</p>{!compact && <Tags values={item.tools} />}
-  </li>)}</ol>;
+  return <ol className={compact ? 'timeline timeline-compact' : 'timeline'}>{experience.map(item => (
+    <li className="timeline-entry" key={item.organisation}>
+      <article className="experience-content">
+        <p className="experience-meta metadata">
+          <span><FiCalendar aria-hidden="true" />{item.period}</span>
+          <span><FiMapPin aria-hidden="true" />{item.location}</span>
+        </p>
+        <h3><FiBriefcase aria-hidden="true" /><span>{item.role} <small>· {item.organisation}</small></span></h3>
+        <p>{item.contribution}</p>
+        {!compact && <div className="experience-tech"><FiTool aria-hidden="true" /><Tags values={item.tools} /></div>}
+      </article>
+    </li>
+  ))}</ol>;
 }
 
 function displayDate(date: string) {

@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FiMenu, FiMoon, FiSun } from 'react-icons/fi';
 
-const items = [['Work', '/projects/'], ['About', '/about/'], ['Publications', '/publications/'], ['Resume', '/resume/']] as const;
-const extra = [['Experience', '/experience/'], ['Contact', '/contact/']] as const;
+const items = [['Work', '/projects/'], ['Experience', '/experience/'], ['About', '/about/'], ['Publications', '/publications/'], ['Resume', '/resume/']] as const;
+const extra = [['Contact', '/contact/']] as const;
 const preferences = [['dark', 'Dark'], ['light', 'Light'], ['system', 'System']] as const;
 type Theme = (typeof preferences)[number][0];
 
@@ -74,7 +74,7 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <div className="shell header-inner">
+      <div className="header-inner">
         <Link href="/" className="wordmark" aria-label="Abhilash G home">AG<span>.</span></Link>
         <nav className="desktop-nav" aria-label="Primary">{links(items)}</nav>
         <details className="mobile-nav" ref={menu} onKeyDown={(event) => {

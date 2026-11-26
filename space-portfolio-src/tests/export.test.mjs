@@ -9,7 +9,7 @@ const origin = 'https://abhilashg23.github.io';
 const routes = [
   '', 'about/', 'experience/', 'projects/', 'publications/', 'resume/', 'contact/',
   ...['aws-lms-deployment', 'careeros', 'smart-campus', 'firewall-configuration',
-    'arecanut-detection', 'vehicle-routing-research', 'serverless-traffic-tracker', 'drone-network-security', 'leaf-disease-detection'].map(slug => 'projects/' + slug + '/'),
+    'vehicle-routing-research', 'drone-network-security', 'leaf-disease-detection', 'talentiq', 'edu-morph', 'iot-smart-home', 'ipl-sparse-matrix'].map(slug => 'projects/' + slug + '/'),
 ];
 
 function exportedFile(pathname) {
@@ -55,5 +55,15 @@ test('résumé links and exported PDF match the local source', () => {
     if (route === 'resume/') {
       assert.ok(actions.some(anchor => !/\sdownload(?:[\s=>])/.test(anchor)), 'Resume page has a PDF view link');
     }
+  }
+});
+
+test('removed project pages and sitemap entries are absent', () => {
+  const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8');
+  const listing = readFileSync(join(out, 'projects/index.html'), 'utf8');
+  for (const slug of ['serverless-traffic-tracker', 'arecanut-detection', 'stock-data-analysis']) {
+    assert.ok(!existsSync(join(out, 'projects', slug)));
+    assert.ok(!sitemap.includes(slug));
+    assert.ok(!listing.includes(slug));
   }
 });

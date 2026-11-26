@@ -1,5 +1,19 @@
 # Portfolio 2.0 release notes
 
+## Visual polish candidate
+
+This local update continues from `79687e8` on `codex/portfolio-2.0-redesign`. It widens the shared content area to 1416px, gives the sticky header independent full-width alignment, and adds Experience to the primary navigation. The homepage keeps its existing content and authentic portrait. The four stat cards show 8.20 MCA CGPA, 2 internships, 5+ projects and 2026 graduation. Eleven project entries remain, with AWS LMS Deployment and CareerOS featured first. CareerOS is still marked In development.
+
+The timeline defect came from the descendant selector `.timeline li::before`, which placed markers on nested technology list items. Markers now belong only to `.timeline > .timeline-entry`. Dates, locations and technologies use compact icon-led treatments. Project illustrations are labeled conceptual SVGs and use known project details. The four previously listing-only projects now have brief case-study pages using their existing records. Technology names without an accurate brand icon remain text labels.
+
+The hero, navigation, cards, and diagram connections use short CSS transitions or animations. Scroll reveals use CSS view timelines where supported. Content remains visible without JavaScript, and reduced-motion mode disables these effects. The primary font is preloaded and the diagram font uses optional rendering to limit font-swap shifts. No dependency or workflow change was required.
+
+Serverless Traffic Tracker, Arecanut Detection System and Stock Data Analysis were removed from project data, exported routes and the sitemap. The paths `/portfolio/projects/serverless-traffic-tracker/`, `/portfolio/projects/arecanut-detection/` and `/portfolio/projects/stock-data-analysis/` return the local custom 404. The source and exported résumé PDFs are byte-identical to the prior candidate. Résumé links, research links, DOI and citation copying, and publications are preserved.
+
+The brief was available as text. The screenshots mentioned in it were unavailable, so visual review used fresh renders. The existing authentic cutout remains in use with updated CSS placement. A front-facing source photo without the cap is needed to depict hair and pose accurately. Public access to the résumé and deployment still require explicit approval. BCA CGPA and AWS Professional credential verification remain pending.
+
+Final validation passed for lint, TypeScript, production build, all 21 export tests and internal links. All 142 checked-in export files matched the tested build. Chrome 158 verified layouts at all eight requested widths, timeline marker scoping and chip sizes in both themes, reduced motion, content without JavaScript, keyboard navigation, the résumé and removed routes. Axe found zero violations across 16 desktop page/theme checks and four expanded mobile menu/theme checks. Lighthouse 13.6 measured performance 100 on mobile and 99 on desktop, and 100 for accessibility, best practices and SEO in both. LCP was 1.4 s mobile and 1.0 s desktop, with zero measured CLS in both presets. Full and production npm audits found zero known vulnerabilities.
+
 ## Final local release candidate
 
 This candidate follows `e86a6d3` on `codex/portfolio-2.0-redesign`. The experience timeline, metadata and LMS case study use **Atom**, matching the supplied résumé. The site presents Abhilash as an MCA Cybersecurity graduate with an 8.20 CGPA. The public education copy omits the BCA CGPA pending confirmation. Existing projects, publications, achievements and profile links are preserved. Course completion records are presented as such. The AWS Certified DevOps Engineer – Professional claim is pending an official credential and remains outside the website’s course and credential list.

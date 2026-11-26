@@ -1,5 +1,6 @@
-:HL["/portfolio/_next/static/chunks/448jfpeem3bqx.css","style"]
+:HL["/portfolio/_next/static/chunks/0_ux8n0g53mua.css","style"]
+:HL["/portfolio/fonts/inter.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"drone-network-security","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":131136,"c":"$Q2"}]]
-0:{"b":"vo8DrFUgK-LZiWWi74aGP","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"dl96HHQk7xZxOo1bVr5ah","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

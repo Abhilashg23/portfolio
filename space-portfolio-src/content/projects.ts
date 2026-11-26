@@ -1,6 +1,8 @@
 import { atomName, social } from './profile';
 import { research } from './publications';
 
+export type ProjectVisual = 'lms' | 'board' | 'network' | [string, string, string];
+
 type Project = {
   slug: string;
   title: string;
@@ -8,9 +10,9 @@ type Project = {
   status: string;
   summary: string;
   stack: string[];
-  sections?: [string, string][];
+  sections: [string, string][];
   href?: string;
-  visual?: 'lms' | 'board' | 'network';
+  visual: ProjectVisual;
 };
 
 export const projects: Project[] = [
@@ -43,7 +45,7 @@ export const projects: Project[] = [
   {
     slug: 'smart-campus', title: 'AI-Powered University Assistant and Smart Campus Monitoring', category: 'AI · Backend Engineering · Cybersecurity', status: 'MCA capstone',
     summary: 'A university information assistant and campus monitoring prototype with faculty availability, role-based access and attendance-related workflows.',
-    stack: ['Python', 'Flask', 'PostgreSQL', 'Gemini API', 'OpenCV'],
+    stack: ['Python', 'Flask', 'PostgreSQL', 'Gemini API', 'OpenCV'], visual: ['Campus query', 'Flask + Gemini', 'Response'],
     sections: [
       ['Problem and objectives', 'The capstone explored a common interface for university questions and campus workflows. The team combined information retrieval, a chatbot and computer vision experiments.'],
       ['My contribution', 'I contributed to backend development, database integration, security implementation, user interface development and testing.'],
@@ -55,7 +57,7 @@ export const projects: Project[] = [
   {
     slug: 'firewall-configuration', title: 'Firewall Configuration Web Application', category: 'Cybersecurity · Linux Automation', status: 'Academic project',
     summary: 'A Flask interface for configuring Linux UFW rules with a more consistent workflow.',
-    stack: ['Python', 'Flask', 'Linux UFW'], href: social.GitHub + '/firewall_app',
+    stack: ['Python', 'Flask', 'Linux UFW'], visual: ['Rule form', 'Flask', 'Linux UFW'], href: social.GitHub + '/firewall_app',
     sections: [
       ['Problem and objectives', 'Manual firewall changes are easy to mistype. The project explores a web workflow for managing common UFW rules.'],
       ['Contribution and architecture', 'I developed the Flask interface and integrated Linux firewall operations. The form collects rule parameters and passes them to the backend for validation and UFW integration.'],
@@ -64,35 +66,14 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'arecanut-detection', title: 'Arecanut Detection System', category: 'Machine Learning · Computer Vision', status: 'Academic project',
-    summary: 'Explored image classification and object detection for arecanut images.',
-    stack: ['Python', 'TensorFlow', 'CNN', 'OpenCV', 'YOLOv8'],
-    sections: [
-      ['Problem and objectives', 'The project explored two tasks from image data. Classification assigns an image-level label and object detection locates instances within an image.'],
-      ['Implementation', 'The project used TensorFlow for a CNN classifier and YOLOv8 for object detection. OpenCV supported image preparation.'],
-      ['Evaluation and limitations', 'Classification accuracy and detector average precision require distinct evaluation protocols. Reported scores need the dataset split, class definitions and mAP thresholds confirmed.'],
-      ['Next steps', 'Document model configurations and individual contributions, and evaluate on images from unseen capture conditions with a held-out dataset. Dataset access and provenance matter for reproducibility.'],
-    ],
-  },
-  {
     slug: 'vehicle-routing-research', title: 'Vehicle Routing Problem Research', category: 'Machine Learning · Optimisation · Research', status: 'Open-access preprint',
     summary: 'Regression modelling for early prediction of genetic algorithm outcomes in vehicle routing.',
-    stack: ['Python', 'Regression', 'Ensemble learning', 'SHAP'], href: research.href,
+    stack: ['Python', 'Regression', 'Ensemble learning', 'SHAP'], visual: ['GA outcomes', 'Regression', 'SHAP analysis'], href: research.href,
     sections: [
       ['Problem and objectives', 'Genetic algorithms can be computationally expensive to run to completion. This research explores early estimates of optimisation outcomes to support routing decisions.'],
       ['Contribution and implementation', 'I co-authored the study with Lakshmi K. R. The work extends OpReMaL by evaluating regression and ensemble models against optimisation outcomes.'],
       ['Evaluation and explainability', 'The research considers residuals, feature importance and SHAP values to understand model behaviour. Reproducible data splits are important to avoid leakage between related optimisation runs.'],
       ['Results and limitations', 'An open-access preprint documents the approach. Further evaluation across routing instances and optimisation settings would help establish how well it generalises.'],
-    ],
-  },
-  {
-    slug: 'serverless-traffic-tracker', title: 'Serverless Traffic Tracker', category: 'Cloud Computing · Software Engineering', status: 'Project record',
-    summary: 'A tracker built around a React interface and AWS services, including S3.',
-    stack: ['React', 'AWS', 'S3'],
-    sections: [
-      ['Problem and objective', 'The project explores a serverless approach to collecting and presenting traffic data.'],
-      ['Architecture and limitations', 'React and S3 are identified in the project brief. The ingestion path, additional services, access model, individual contribution and test results require confirmation.'],
-      ['Next steps', 'Document ingestion, storage and presentation boundaries. Review data retention and access controls before publishing a detailed architecture.'],
     ],
   },
   {
@@ -107,19 +88,18 @@ export const projects: Project[] = [
       ['Defensive considerations', 'Keep device control on a trusted network segment, limit access to that segment, and monitor for unexpected control traffic. Authenticated command handling would make controller identity verifiable.'],
     ],
   },
-  { slug: 'talentiq', title: 'TalentIQ', category: 'Backend Engineering · Applied ML', status: 'Project archive', summary: 'A recruitment analytics application with résumé parsing and candidate analysis.', stack: ['Flask', 'MySQL', 'Scikit-learn'], href: social.GitHub + '/TalentIQ' },
+  { slug: 'talentiq', title: 'TalentIQ', category: 'Backend Engineering · Applied ML', status: 'Project archive', summary: 'A recruitment analytics application with résumé parsing and candidate analysis.', stack: ['Flask', 'MySQL', 'Scikit-learn'], href: social.GitHub + '/TalentIQ', visual: ['Résumé', 'Flask processing', 'Candidate analysis'], sections: [['Application workflow', 'The archived recruitment analytics application combines résumé parsing with candidate analysis. Its public repository provides the project materials.']] },
   { slug: 'leaf-disease-detection', title: 'Leaf Disease Detection System', category: 'Machine Learning · Computer Vision', status: 'Academic project', summary: 'Developed a TensorFlow CNN for leaf image classification and connected the trained model to a Flask interface for application-level predictions.',
-    stack: ['Python', 'TensorFlow', 'CNN', 'Flask'], href: social.GitHub + '/leaf-disease-detection',
+    stack: ['Python', 'TensorFlow', 'CNN', 'Flask'], visual: ['Leaf image', 'TensorFlow CNN', 'Predicted class'], href: social.GitHub + '/leaf-disease-detection',
     sections: [
       ['Objective', 'Classify leaf images through a simple application interface.'],
       ['Implementation', 'I trained a convolutional neural network and integrated model inference into Flask. The interface accepts a leaf image and displays the predicted class.'],
       ['Evaluation', 'The project repository records 91.34% training accuracy and 89.21% validation accuracy for InceptionV3. The held-out split, class distribution and evaluation protocol need further documentation before these figures can support a broader performance claim.'],
     ],
   },
-  { slug: 'edu-morph', title: 'Edu-Morph', category: 'Software Engineering · Hackathon', status: 'Hackathon project', summary: 'An adaptive learning prototype built at SRUJANA 2025.', stack: ['Flask', 'Machine learning', 'JavaScript'], href: social.GitHub + '/Srujana_hackathon_Edu-Morph' },
-  { slug: 'stock-data-analysis', title: 'Stock Data Analysis', category: 'Data Analysis', status: 'Project record', summary: 'An exploratory project focused on stock market data.', stack: [] },
-  { slug: 'iot-smart-home', title: 'IoT Smart Home', category: 'Internet of Things', status: 'Project record', summary: 'A project exploring connected devices in a smart home setting.', stack: [] },
-  { slug: 'ipl-sparse-matrix', title: 'Sparse Matrix for IPL Data', category: 'Software Engineering · Data Structures', status: 'Academic project', summary: 'A linked-list sparse matrix implementation in Java for IPL data.', stack: ['Java', 'Data structures'], href: social.GitHub + '/Linked_List_DSA' },
+  { slug: 'edu-morph', title: 'Edu-Morph', category: 'Software Engineering · Hackathon', status: 'Hackathon project', summary: 'An adaptive learning prototype built at SRUJANA 2025.', stack: ['Flask', 'Machine learning', 'JavaScript'], href: social.GitHub + '/Srujana_hackathon_Edu-Morph', visual: ['Learning input', 'Adaptive logic', 'Learning view'], sections: [['Hackathon prototype', 'The SRUJANA 2025 project explored adaptive learning using Flask, machine learning and JavaScript.']] },
+  { slug: 'iot-smart-home', title: 'IoT Smart Home', category: 'Internet of Things', status: 'Project record', summary: 'A project exploring connected devices in a smart home setting.', stack: [], visual: ['Connected device', 'Home network', 'Home workflow'], sections: [['Project scope', 'The project explored connected devices in a smart home setting. The diagram illustrates the concept at a high level.']] },
+  { slug: 'ipl-sparse-matrix', title: 'Sparse Matrix for IPL Data', category: 'Software Engineering · Data Structures', status: 'Academic project', summary: 'A linked-list sparse matrix implementation in Java for IPL data.', stack: ['Java', 'Data structures'], href: social.GitHub + '/Linked_List_DSA', visual: ['IPL data', 'Java linked list', 'Sparse matrix'], sections: [['Data representation', 'The Java implementation uses a linked-list representation for sparse IPL data rather than a dense matrix.']] },
 ];
 
 export const projectPath = (slug: string) => '/projects/' + slug + '/';

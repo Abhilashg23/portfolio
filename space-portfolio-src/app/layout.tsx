@@ -8,7 +8,9 @@ export const metadata = { icons: { icon: asset('/favicon.svg') } };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en" suppressHydrationWarning>
-    <head>{/* Apply the saved theme before the first paint. */}
+    <head>
+      <link rel="preload" href={asset('/fonts/inter.woff2')} as="font" type="font/woff2" crossOrigin="anonymous" />
+      {/* Apply the saved theme before the first paint. */}
       {/* eslint-disable-next-line @next/next/no-sync-scripts */}
       <script src={asset('/theme.js')} />
     </head>
