@@ -1,5 +1,25 @@
 # Portfolio 2.0 release notes
 
+## Final local release candidate
+
+This candidate follows `e86a6d3` on `codex/portfolio-2.0-redesign`. The experience timeline, metadata and LMS case study use **Atom**, matching the supplied résumé. The site presents Abhilash as an MCA Cybersecurity graduate with an 8.20 CGPA. The public education copy omits the BCA CGPA pending confirmation. Existing projects, publications, achievements and profile links are preserved. Course completion records are presented as such. The AWS Certified DevOps Engineer – Professional claim is pending an official credential and remains outside the website’s course and credential list.
+
+The supplied résumé and the local source and exported PDFs have identical text and bytes. SHA-256 is `c54b2fe1a83b3d13f14bf59a18601ce382fac787491aca2ee58e1806ba6d7644`. PDFium rendered the single page, and Chrome verified the direct PDF response and download actions from Home, About, Contact and Resume. The file remains an intact **local review asset** at `/portfolio/resume/Abhilash_G_Resume_2026.pdf`. It contains a phone number and email address. Public access to this exact PDF requires explicit owner approval.
+
+The larger, borderless shirt-only portrait and dark navy layout remain as in the prior refinement. Dark and light captures were reviewed on desktop and mobile. The reattached reference was unavailable in the session, so direct comparison remains pending. The only visual behavior change was removing the primary button’s background transition during theme changes after testing detected a brief drop in contrast.
+
+## Final validation and release checklist
+
+- [x] Run lint, TypeScript checking, the production build and all 18 static export tests. The 130 checked-in export files match the locally validated build byte-for-byte.
+- [x] Check the /portfolio/ base path, direct routes, custom 404, PDF view and download, persisted themes, keyboard navigation, clipboard actions and layout at 320, 375, 390, 768, 1024, 1280, 1440 and 1920 pixels.
+- [x] Run accessibility, performance and dependency checks. Lighthouse 13.6 measured performance 100 on mobile and 99 on desktop, and 100 for accessibility, best practices and SEO in both presets. LCP was 1.2 seconds on mobile and 0.9 seconds on desktop. Axe recorded zero violations in 16 desktop page/theme runs and four open mobile menu/theme checks. Both npm audit scopes reported zero known vulnerabilities.
+- [x] Confirm GitHub Pages still serves the root of `main` with HTTPS. Existing workflow configuration is preserved. GitHub and the research DOI destinations responded, and the featured System Weakness article was reachable through the browser index. Live LinkedIn, Medium profile and LeetCode checks were limited by the platforms or network. The authored links match the supplied destinations.
+- [ ] Obtain explicit public-access consent for the unmodified résumé and separate approval to publish this release. Hold all pushes and merges until both approvals are recorded.
+- [ ] Compare against the desired screenshot when it can be accessed. Verify the BCA transcript and official AWS credential before adding those claims to the website.
+- [ ] After an approved deployment, smoke-test the production URL, a case-study deep link, the portrait in both themes, the 404, and the approved résumé response.
+
+For local review, run `./deploy.sh` from the repository root, then run `npm run preview` in `space-portfolio-src`. Open `http://127.0.0.1:4188/portfolio/`. After explicit release and PDF approval, use the repository’s review process to merge the candidate and its checked-in static export into `main`. Verify the Pages build before running the public smoke checks. If needed, revert the approved release through the same review process and confirm that Pages serves the previous export.
+
 ## Visual refinement and résumé integration
 
 The follow-up release builds on `a99205c` on `codex/portfolio-2.0-redesign`. The homepage has a tighter 62/38 hero, lighter typography, green availability text, a compact theme control and a borderless portrait aligned to the statistics separator. The screenshot attachments were unavailable. The written specification guided the changes, and the rendered dark, light and mobile layouts were reviewed directly.

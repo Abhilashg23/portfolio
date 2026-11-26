@@ -35,10 +35,25 @@ for (const route of routes) {
   });
 }
 
-test('404, indexability assets and approved PDF', () => {
+test('404, indexability assets and local résumé PDF', () => {
   assert.match(readFileSync(join(out, '404.html'), 'utf8'), /Page not found/);
   assert.match(readFileSync(join(out, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/abhilashg23.github.io\/portfolio\/sitemap.xml/);
   assert.equal((readFileSync(join(out, 'sitemap.xml'), 'utf8').match(/<loc>/g) ?? []).length, routes.length);
   assert.equal(readFileSync(join(out, 'resume/Abhilash_G_Resume_2026.pdf')).subarray(0, 5).toString(), '%PDF-');
   assert.ok(!readdirSync(out).includes('videos'));
+});
+
+test('résumé links and exported PDF match the local source', () => {
+  const file = 'resume/Abhilash_G_Resume_2026.pdf';
+  assert.deepEqual(readFileSync(join(out, file)), readFileSync(join('public', file)));
+  for (const route of ['', 'about/', 'contact/', 'resume/']) {
+    const html = readFileSync(exportedFile(base + route), 'utf8');
+    const actions = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)]
+      .filter(([, href]) => href === base + file)
+      .map(([anchor]) => anchor);
+    assert.ok(actions.some(anchor => /\sdownload(?:[\s=>])/.test(anchor)), route + ' has a PDF download');
+    if (route === 'resume/') {
+      assert.ok(actions.some(anchor => !/\sdownload(?:[\s=>])/.test(anchor)), 'Resume page has a PDF view link');
+    }
+  }
 });

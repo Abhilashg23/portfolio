@@ -55,7 +55,7 @@ html[data-theme-preference="light"] .theme-menu .moon-icon{display:block}
 .hero .intro{line-height:1.62}
 .intro p+p{margin-top:15px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:19px}
-.button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.6rem 1rem;border:1px solid transparent;border-radius:10px;text-decoration:none;font-size:.875rem;font-weight:650;line-height:1.35;transition:background-color 180ms,border-color 180ms}
+.button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.6rem 1rem;border:1px solid transparent;border-radius:10px;text-decoration:none;font-size:.875rem;font-weight:650;line-height:1.35;transition:border-color 180ms}
 .primary{background:var(--button);color:var(--button-text)}
 .primary:hover{background:var(--accent);color:var(--button-text)}
 .secondary{border-color:var(--strong);color:var(--text);background:transparent}

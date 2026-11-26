@@ -31,7 +31,7 @@ export const education = [
   { title: 'Bachelor of Computer Applications', institution: 'Government Science College (Autonomous), Hassan · University of Mysore', period: 'November 2021 – April 2024', detail: 'Graduated' },
 ];
 
-export const atomName = "aTom Trains";
+export const atomName = 'Atom';
 
 export const experience = [
   { role: 'Technical Intern', organisation: atomName, location: 'Bengaluru, India', period: 'March–June 2026', contribution: 'Deployed and maintained a Django learning management system on AWS. Configured Linux, Nginx and Gunicorn, integrated PostgreSQL, and investigated authentication, database and application failures. Supported cloud access configuration and gained exposure to deployment automation.', tools: ['EC2', 'S3', 'IAM', 'Linux', 'Django', 'PostgreSQL', 'Nginx', 'Gunicorn', 'Git'] },
