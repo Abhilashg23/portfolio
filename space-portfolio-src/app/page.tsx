@@ -1,21 +1,19 @@
-import { Encryption } from "@/components/main/encryption";
-import { Experience } from "@/components/main/experience";
-import { Hero } from "@/components/main/hero";
-import { MoreSections } from "@/components/main/more-sections";
-import { Projects } from "@/components/main/projects";
-import { Skills } from "@/components/main/skills";
+import { ArticleCards, ContactSection, ExperienceTimeline, Hero, ProjectGrid, ResearchCard, SectionHeading, Stats } from '@/components/site';
+import { StructuredData } from '@/components/structured-data';
+import { profile, social, url } from '@/content/profile';
+import { homeDescription, homeTitle, pageMetadata } from '@/content/seo';
+
+export const metadata = pageMetadata(homeTitle, homeDescription, '/');
 
 export default function Home() {
-  return (
-    <main className="h-full w-full">
-      <div className="flex flex-col">
-        <Hero />
-        <Encryption />
-        <Skills />
-        <Projects />
-        <Experience />
-        <MoreSections />
-      </div>
-    </main>
-  );
+  return <>
+    <StructuredData value={{ '@type': 'Person', name: profile.name, url: url(), sameAs: [social.GitHub, social.LinkedIn, social.Medium, social.LeetCode] }} />
+    <Hero />
+    <Stats />
+    <section className="section"><SectionHeading title="Selected engineering work" href="/projects/" action="All projects" /><ProjectGrid selected /></section>
+    <section className="section"><SectionHeading title="Experience" href="/experience/" action="Full experience" /><ExperienceTimeline compact /></section>
+    <section className="section"><SectionHeading title="Featured research" href="/publications/" action="All publications" /><ResearchCard /></section>
+    <section className="section"><SectionHeading title="Technical writing" href="/publications/#technical-writing" action="All articles" /><ArticleCards featured /></section>
+    <ContactSection />
+  </>;
 }

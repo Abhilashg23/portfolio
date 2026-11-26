@@ -1,0 +1,104 @@
+import { social } from './profile';
+import { research } from './publications';
+
+type Project = {
+  slug: string;
+  title: string;
+  category: string;
+  status: string;
+  summary: string;
+  stack: string[];
+  sections?: [string, string][];
+  href?: string;
+  visual?: 'lms' | 'board';
+};
+
+export const projects: Project[] = [
+  {
+    slug: 'aws-lms-deployment', title: 'AWS LMS Deployment', category: 'Cloud Infrastructure · DevOps', status: 'Internship deployment',
+    summary: 'Deployed and maintained a Django learning management system on AWS, with a focus on reliable delivery, access configuration and troubleshooting.',
+    stack: ['AWS', 'EC2', 'Django', 'PostgreSQL', 'Nginx'], visual: 'lms',
+    sections: [
+      ['Problem and objectives', 'The learning management system needed a repeatable way to run on AWS and a practical approach to diagnosing application, access and database failures.'],
+      ['My contribution', 'At Atom Trains I configured AWS and Linux resources, set up Nginx and Gunicorn, integrated PostgreSQL and supported deployment and maintenance.'],
+      ['Architecture and implementation', 'Nginx proxies inbound requests to Gunicorn, which serves Django on a Linux EC2 host. Django connects to PostgreSQL, and the wider deployment uses S3 and IAM. The diagram shows the application flow at a conceptual level.'],
+      ['Troubleshooting and security', 'I investigated authentication and database failures and supported access configuration. Narrow permissions and separate credential management are important controls for this architecture.'],
+      ['Testing and results', 'Deployment and maintenance involved troubleshooting the running application. Useful release checks include sign-in, database connectivity and static or media asset access. The LMS ran on AWS during the internship.'],
+      ['Limitations and next steps', 'Client topology, configuration and performance figures are private. A documented smoke test and deployment rollback drill would make future releases easier to validate.'],
+    ],
+  },
+  {
+    slug: 'careeros', title: 'CareerOS', category: 'Software Engineering · AI-Assisted Development', status: 'In development',
+    summary: 'A private workspace for tracking job applications, follow-ups and progress across table and Kanban views.',
+    stack: ['Application tracking', 'Responsive UI', 'Automated testing', 'Codex'], visual: 'board',
+    sections: [
+      ['Problem and objectives', 'Application details, recruiter contacts and follow-ups are easy to lose across spreadsheets and email. CareerOS brings application state and next actions into one workspace.'],
+      ['My contribution', 'I worked on the application workflows and responsive interface, using Codex during development and reviewing generated changes before running relevant checks.'],
+      ['Architecture and implementation', 'Table and Kanban views represent the same application records and statuses. Search, filters, notes, follow-ups and status history support day-to-day tracking. Archive and restore offer a reversible path for inactive records.'],
+      ['Security and validation', 'Job records and recruiter information are private. Public illustrations use generic examples. Local validation and automated tests cover application workflows, with status changes and archive restoration as important regression cases.'],
+      ['Results and limitations', 'The project has been implemented and tested locally. An image security gate is blocking production deployment.'],
+      ['Next steps', 'Resolve the image security gate and repeat build, workflow and deployment checks before considering a production release.'],
+    ],
+  },
+  {
+    slug: 'smart-campus', title: 'AI-Powered University Assistant and Smart Campus Monitoring', category: 'AI · Backend Engineering · Cybersecurity', status: 'MCA capstone',
+    summary: 'A university information assistant and campus monitoring prototype with faculty availability, role-based access and attendance-related workflows.',
+    stack: ['Python', 'Flask', 'PostgreSQL', 'Gemini API', 'OpenCV'],
+    sections: [
+      ['Problem and objectives', 'The capstone explored a common interface for university questions and campus workflows. The team combined information retrieval, a chatbot and computer vision experiments.'],
+      ['My contribution', 'I contributed to backend development, database integration, security implementation, user interface development and testing.'],
+      ['Architecture and implementation', 'A Flask backend integrates PostgreSQL and a Gemini-backed assistant. OpenCV supports the computer vision experiments separately from the university query flow.'],
+      ['Security and validation', 'Role-based access limits which workflows users can reach. Useful checks include access boundaries, incomplete data and unavailable AI services. Face-related data warrants consent, collection limits and a clear retention policy.'],
+      ['Results and next steps', 'The capstone produced a prototype. A next step would be to document evaluation scenarios and assess privacy safeguards before a real-world pilot.'],
+    ],
+  },
+  {
+    slug: 'firewall-configuration', title: 'Firewall Configuration Web Application', category: 'Cybersecurity · Linux Automation', status: 'Academic project',
+    summary: 'A Flask interface for configuring Linux UFW rules with a more consistent workflow.',
+    stack: ['Python', 'Flask', 'Linux UFW'], href: social.GitHub + '/firewall_app',
+    sections: [
+      ['Problem and objectives', 'Manual firewall changes are easy to mistype. The project explores a web workflow for managing common UFW rules.'],
+      ['Contribution and architecture', 'I developed the Flask interface and integrated Linux firewall operations. The form collects rule parameters and passes them to the backend for validation and UFW integration.'],
+      ['Security and testing', 'Firewall changes require careful privilege handling, validation and control over permitted operations. Important test cases include invalid input, command failures and preserving management access after a rule change.'],
+      ['Results and next steps', 'The prototype demonstrates web-based rule management. A dry-run preview, change audit trail and restricted service privileges are future improvements.'],
+    ],
+  },
+  {
+    slug: 'arecanut-detection', title: 'Arecanut Detection System', category: 'Machine Learning · Computer Vision', status: 'Academic project',
+    summary: 'Explored image classification and object detection for arecanut images.',
+    stack: ['Python', 'TensorFlow', 'CNN', 'OpenCV', 'YOLOv8'],
+    sections: [
+      ['Problem and objectives', 'The project explored two tasks from image data. Classification assigns an image-level label and object detection locates instances within an image.'],
+      ['Implementation', 'The project used TensorFlow for a CNN classifier and YOLOv8 for object detection. OpenCV supported image preparation.'],
+      ['Evaluation and limitations', 'Classification accuracy and detector average precision require distinct evaluation protocols. Reported scores need the dataset split, class definitions and mAP thresholds confirmed.'],
+      ['Next steps', 'Document model configurations and individual contributions, and evaluate on images from unseen capture conditions with a held-out dataset. Dataset access and provenance matter for reproducibility.'],
+    ],
+  },
+  {
+    slug: 'vehicle-routing-research', title: 'Vehicle Routing Problem Research', category: 'Machine Learning · Optimisation · Research', status: 'Open-access preprint',
+    summary: 'Regression modelling for early prediction of genetic algorithm outcomes in vehicle routing.',
+    stack: ['Python', 'Regression', 'Ensemble learning', 'SHAP'], href: research.href,
+    sections: [
+      ['Problem and objectives', 'Genetic algorithms can be computationally expensive to run to completion. This research explores early estimates of optimisation outcomes to support routing decisions.'],
+      ['Contribution and implementation', 'I co-authored the study with Lakshmi K. R. The work extends OpReMaL by evaluating regression and ensemble models against optimisation outcomes.'],
+      ['Evaluation and explainability', 'The research considers residuals, feature importance and SHAP values to understand model behaviour. Reproducible data splits are important to avoid leakage between related optimisation runs.'],
+      ['Results and limitations', 'An open-access preprint documents the approach. Further evaluation across routing instances and optimisation settings would help establish how well it generalises.'],
+    ],
+  },
+  {
+    slug: 'serverless-traffic-tracker', title: 'Serverless Traffic Tracker', category: 'Cloud Computing · Software Engineering', status: 'Project record',
+    summary: 'A tracker built around a React interface and AWS services, including S3.',
+    stack: ['React', 'AWS', 'S3'],
+    sections: [
+      ['Problem and objective', 'The project explores a serverless approach to collecting and presenting traffic data.'],
+      ['Architecture and limitations', 'React and S3 are identified in the project brief. The ingestion path, additional services, access model, individual contribution and test results require confirmation.'],
+      ['Next steps', 'Document ingestion, storage and presentation boundaries. Review data retention and access controls before publishing a detailed architecture.'],
+    ],
+  },
+  { slug: 'talentiq', title: 'TalentIQ', category: 'Backend Engineering · Applied ML', status: 'Project archive', summary: 'A recruitment analytics application with résumé parsing and candidate analysis.', stack: ['Flask', 'MySQL', 'Scikit-learn'], href: social.GitHub + '/TalentIQ' },
+  { slug: 'leaf-disease-detection', title: 'Leaf Disease Detection', category: 'Applied ML · Computer Vision', status: 'Academic project', summary: 'A TensorFlow CNN for leaf image classification, integrated with a Flask interface.', stack: ['Python', 'TensorFlow', 'Flask'], href: social.GitHub + '/leaf-disease-detection' },
+  { slug: 'edu-morph', title: 'Edu-Morph', category: 'Software Engineering · Hackathon', status: 'Hackathon project', summary: 'An adaptive learning prototype built at SRUJANA 2025.', stack: ['Flask', 'Machine learning', 'JavaScript'], href: social.GitHub + '/Srujana_hackathon_Edu-Morph' },
+  { slug: 'ipl-sparse-matrix', title: 'Sparse Matrix for IPL Data', category: 'Software Engineering · Data Structures', status: 'Academic project', summary: 'A linked-list sparse matrix implementation in Java for IPL data.', stack: ['Java', 'Data structures'], href: social.GitHub + '/Linked_List_DSA' },
+];
+
+export const projectPath = (slug: string) => '/projects/' + slug + '/';

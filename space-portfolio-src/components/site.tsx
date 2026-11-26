@@ -1,0 +1,139 @@
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiMail, FiMapPin } from 'react-icons/fi';
+import { SiGithub, SiLeetcode, SiMedium } from 'react-icons/si';
+import { FaLinkedinIn } from 'react-icons/fa';
+import { asset, experience, profile, resume, social } from '@/content/profile';
+import { articles, publication, research } from '@/content/publications';
+import { projectPath, projects } from '@/content/projects';
+import { ArchitectureDiagram } from './diagrams';
+
+const icons = { GitHub: SiGithub, LinkedIn: FaLinkedinIn, Medium: SiMedium, LeetCode: SiLeetcode, Email: FiMail };
+
+export function SocialLinks({ labeled = false }: { labeled?: boolean }) {
+  return <ul className={labeled ? 'social labeled' : 'social'} aria-label="Professional links">{Object.entries(social).map(([label, href]) => {
+    const Icon = icons[label as keyof typeof icons];
+    return <li key={label}><a href={href} aria-label={label}><Icon aria-hidden="true" />{labeled && <span>{label}</span>}</a></li>;
+  })}</ul>;
+}
+
+export function ResumeButton({ primary = false }: { primary?: boolean }) {
+  return <a className={'button ' + (primary ? 'primary' : 'secondary')} href={resume} download><FiArrowDown aria-hidden="true" /> Download Resume</a>;
+}
+
+export function ProfilePortrait({ priority = false }: { priority?: boolean }) {
+  return <picture className="portrait">
+    <source type="image/webp" srcSet={asset('/images/profile/abhilash-portrait-small.webp') + ' 320w, ' + asset('/images/profile/abhilash-portrait.webp') + ' 640w'} sizes="(max-width: 680px) 180px, 256px" />
+    {/* The responsive sources are encoded at build time as fixed, static assets. */}
+    <img src={asset('/images/profile/abhilash-portrait.jpg')} alt="Abhilash G wearing a white polo shirt and black cap" width="640" height="800" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
+  </picture>;
+}
+
+export function Hero() {
+  return <section className="hero" aria-labelledby="hero-name">
+    <div>
+      <p className="availability"><span aria-hidden="true" />Open to opportunities</p>
+      <h1 id="hero-name">{profile.name}.</h1>
+      <p className="headline">{profile.headline}</p>
+      <p className="focus">{profile.focus}</p>
+      <p className="intro">{profile.introduction}</p>
+      <div className="actions">
+        <Link className="button primary" href="/projects/">Explore my work <FiArrowUpRight aria-hidden="true" /></Link>
+        <ResumeButton />
+      </div>
+      <div className="hero-meta"><SocialLinks /><span className="location"><FiMapPin aria-hidden="true" />{profile.location}</span></div>
+      <p className="relocation">{profile.relocation}</p>
+    </div>
+    <ProfilePortrait priority />
+  </section>;
+}
+
+export function SectionHeading({ title, href, action }: { title: string; href?: string; action?: string }) {
+  return <div className="section-heading"><h2>{title}</h2>{href && <Link href={href} className="text-link">{action} <FiArrowRight aria-hidden="true" /></Link>}</div>;
+}
+
+export function PageIntro({ label, title, children }: { label?: string; title: string; children?: ReactNode }) {
+  return <div className="page-intro">{label && <p className="eyebrow">{label}</p>}<h1>{title}</h1>{children && <div className="intro">{children}</div>}</div>;
+}
+
+export function Stats() {
+  return <dl className="stats">{[[profile.cgpa, 'MCA CGPA'], [experience.length, 'Internships'], [profile.graduation, 'Graduated']].map(([value, label]) => (
+    <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+  ))}</dl>;
+}
+
+export function Tags({ values }: { values: readonly string[] }) {
+  return <ul className="tags">{values.map(value => <li key={value}>{value}</li>)}</ul>;
+}
+
+export function ProjectGrid({ selected = false }: { selected?: boolean }) {
+  return <div className="grid">{(selected ? projects.slice(0, 2) : projects).map(project => (
+    <article className="card project" key={project.slug}>
+      {project.visual && <ArchitectureDiagram kind={project.visual} />}
+      <div className="card-body">
+        <div className="project-meta"><span>{project.category}</span><span className="status">{project.status}</span></div>
+        <h3>{project.title}</h3><p>{project.summary}</p><Tags values={project.stack} />
+        <div className="card-links">
+          {project.sections && <Link href={projectPath(project.slug)} className="text-link" aria-label={'Read case study for ' + project.title}>Read case study <FiArrowRight aria-hidden="true" /></Link>}
+          {project.href && <a className="text-link" href={project.href} aria-label={'View source for ' + project.title}>{project.href.startsWith(social.GitHub) ? 'GitHub' : 'Research preprint'} <FiArrowUpRight aria-hidden="true" /></a>}
+        </div>
+      </div>
+    </article>
+  ))}</div>;
+}
+
+export function ExperienceTimeline({ compact = false }: { compact?: boolean }) {
+  return <ol className="timeline">{experience.map(item => <li key={item.organisation}>
+    <p className="metadata">{item.period} · {item.location}</p>
+    <h3>{item.role} <span>· {item.organisation}</span></h3>
+    <p>{item.contribution}</p>{!compact && <Tags values={item.tools} />}
+  </li>)}</ol>;
+}
+
+function displayDate(date: string) {
+  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(date));
+}
+
+export function ResearchCard({ full = false }: { full?: boolean }) {
+  return <article className="card card-body research">
+    <p className="metadata">{research.label} · <time dateTime={research.date}>{displayDate(research.date)}</time></p>
+    <h3>{research.title}</h3><p>{research.authors.join(' and ')}</p>
+    {full && <p>{research.affiliation}</p>}
+    <p>{research.description}</p>
+    {full && <Tags values={research.keywords} />}
+    <div className="card-links"><a href={research.href} className="text-link">Read preprint <FiArrowUpRight aria-hidden="true" /></a>
+      {full && <><a href={research.record}>Zenodo record</a><a href={research.allVersions}>All versions</a></>}
+    </div>
+    <p className="metadata doi">DOI {research.doi}</p>
+  </article>;
+}
+
+export function ArticleCards({ featured = false }: { featured?: boolean }) {
+  return <div className="article-list">{(featured ? articles.slice(0, 1) : articles).map((article, index) => (
+    <article className="card card-body" key={article.title}>
+      {index === 0 && <div className="article-art" aria-hidden="true"><svg viewBox="0 0 200 50" width="200" height="50"><path className="connector" d="M16 25h54m60 0h54M100 3v9m0 26v9"/><rect className="node" x="70" y="12" width="60" height="26" rx="5"/><text className="diagram-text" textAnchor="middle" x="100" y="30">Log4j</text><circle className="junction" cx="16" cy="25" r="3"/><circle className="junction" cx="184" cy="25" r="3"/></svg></div>}
+      <p className="metadata">{article.category} · <time dateTime={article.date}>{displayDate(article.date)}</time></p>
+      <h3>{article.title}</h3><p>{article.description}</p>
+      {index === 0 && <p className="publication">Published in <a href={publication}>System Weakness</a></p>}
+      {article.href && <a className="text-link" href={article.href}>Read article <FiArrowUpRight aria-hidden="true" /></a>}
+    </article>
+  ))}</div>;
+}
+
+export const contactTitle = "Let's build something meaningful.";
+export const contactCopy = 'I am open to opportunities in Cloud Engineering, DevOps, Site Reliability Engineering, Cybersecurity and Software Engineering. If you would like to discuss a role, technical project or research collaboration, feel free to get in touch.';
+
+export function ContactSection() {
+  return <section className="contact-panel"><div><h2>{contactTitle}</h2><p>{contactCopy}</p></div><Link href="/contact/" className="button primary">Get in touch <FiArrowUpRight aria-hidden="true" /></Link></section>;
+}
+
+export function Footer() {
+  return <footer className="site-footer"><div className="shell">
+    <div className="footer-top">
+      <div><Link href="/" className="wordmark" aria-label="Abhilash G home">AG<span>.</span></Link><p>{profile.name} · {profile.focus}</p></div>
+      <SocialLinks />
+    </div>
+    <nav className="footer-nav" aria-label="Footer"><Link href="/projects/">Work</Link><Link href="/about/">About</Link><Link href="/experience/">Experience</Link><Link href="/publications/">Publications</Link><Link href="/contact/">Contact</Link><a href={resume} download>Download Resume</a></nav>
+    <div className="footer-bottom"><span>© {new Date().getUTCFullYear()} {profile.name}</span><span>Designed and built with a focus on simplicity, security and reliability.</span></div>
+  </div></footer>;
+}

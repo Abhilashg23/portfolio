@@ -1,28 +1,22 @@
-import type { Metadata, Viewport } from "next";
-import type { PropsWithChildren } from "react";
+import type { ReactNode } from 'react';
+import { Footer } from '@/components/site';
+import { SiteHeader } from '@/components/navigation';
+import { asset } from '@/content/profile';
+import './globals.css';
 
-import { Footer } from "@/components/main/footer";
-import { Navbar } from "@/components/main/navbar";
-import { StarsCanvas } from "@/components/main/star-background";
-import { siteConfig } from "@/config";
-import { cn } from "@/lib/utils";
+export const metadata = { icons: { icon: asset('/favicon.svg') } };
 
-import "./globals.css";
-
-export const viewport: Viewport = {
-  themeColor: "#030014",
-};
-
-export const metadata: Metadata = siteConfig;
-
-export default function RootLayout({ children }: PropsWithChildren) {
-  return (
-    <html lang="en">
-      <body className="bg-[#030014] overflow-y-scroll overflow-x-hidden">        <StarsCanvas />
-        <Navbar />
-        {children}
-        <Footer />
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return <html lang="en" suppressHydrationWarning>
+    <head>{/* Apply the saved theme before the first paint. */}
+      {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+      <script src={asset('/theme.js')} />
+    </head>
+    <body>
+      <a href="#main-content" className="skip-link">Skip to content</a>
+      <SiteHeader />
+      <main id="main-content" className="shell" tabIndex={-1}>{children}</main>
+      <Footer />
+    </body>
+  </html>;
 }
