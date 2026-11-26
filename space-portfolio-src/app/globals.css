@@ -27,7 +27,8 @@ html{scroll-padding-top:86px}
 .desktop-nav{margin-left:auto;display:flex;gap:clamp(.85rem,2.25vw,1.85rem)}
 .desktop-nav a,.mobile-nav a,.footer-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--secondary);font-size:.875rem;text-decoration:none;font-weight:550}
 .desktop-nav a:hover,.desktop-nav a.active,.mobile-nav a:hover,.mobile-nav a.active,.footer-nav a:hover{color:var(--accent)}
-.desktop-nav a{position:relative;transition:color 180ms}
+.desktop-nav a{position:relative;transition:color 180ms;border-radius:5px}
+.desktop-nav a:focus-visible,.theme-menu summary:focus-visible{outline-offset:2px}
 .desktop-nav a::after{content:'';position:absolute;inset:auto 0 5px;height:1px;background:var(--accent);transform:scaleX(0);transition:transform 180ms}
 .desktop-nav a:is(:hover,:focus-visible,.active)::after{transform:scaleX(1)}
 .mobile-nav a.active{text-decoration:underline}
@@ -59,11 +60,11 @@ html[data-theme-preference="light"] .theme-menu .moon-icon{display:block}
 .hero::after{inset:0 -16px 0 30%;mask-image:var(--material-mask),radial-gradient(ellipse 65% 85% at 58% 40%,#000 10%,transparent 91%)}
 .hero-copy{min-width:0;padding-block:clamp(28px,3.7vw,49px) 27px}
 .hero h1{font-size:clamp(2.3rem,4vw,3.2rem);font-weight:635;letter-spacing:-.028em}
-.about-intro{grid-template-columns:minmax(0, 1.34fr) minmax(0, 1fr);gap:clamp(20px,4vw,62px);align-items:start;max-width:1180px}
+.about-intro{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3.5vw,54px);align-items:center;max-width:1180px}
 .about-intro .intro{max-width:61ch;line-height:1.67}
-.about-portrait{position:relative;isolation:isolate;margin-top:clamp(58px,7vw,102px);padding-inline:10px}
-.about-portrait::before{inset:-18px -15px 0;background:radial-gradient(ellipse 54% 50% at 50% 44%,color-mix(in srgb,var(--hero-wall) 66%,var(--bg)),transparent 100%)}
-.about-portrait::after{inset:-18px -15px 0;mask-image:var(--material-mask),radial-gradient(ellipse 58% 68%,#000,transparent 90%);opacity:calc(var(--material-opacity) * .64)}
+.about-portrait{position:relative;isolation:isolate;padding-inline:10px}
+.about-portrait::before{inset:-14px -18px;background:radial-gradient(ellipse 50% 48% at 50% 48%,color-mix(in srgb,var(--hero-wall) 58%,var(--bg)),transparent)}
+.about-portrait::after{display:none}
 .about-portrait .portrait{width:min(100%,340px);margin-inline:auto}
 .availability{display:flex;align-items:center;gap:8px;margin-bottom:15px;color:var(--green);font-size:.875rem;font-weight:560}
 .availability span{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
@@ -72,6 +73,13 @@ html[data-theme-preference="light"] .theme-menu .moon-icon{display:block}
 .intro{margin-top:9px;max-width:65ch;color:var(--secondary)}
 .hero .intro{font-size:clamp(1rem,1.25vw,1.095rem);line-height:1.56;max-width:65ch}
 .intro p+p{margin-top:15px}
+.about-intro .intro p+p{margin-top:11px}
+.about-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:17px;padding-block:13px;border-block:1px solid var(--border)}
+.about-facts div{min-width:0}
+.about-facts dt{display:flex;align-items:center;gap:7px;font-size:.8125rem;color:var(--muted)}
+.about-facts dt svg{color:var(--accent);flex:none}
+.about-facts dd{margin:2px 0 0 20px;color:var(--text);font-size:.875rem;line-height:1.4}
+@media(max-width:390px){.about-facts{grid-template-columns:1fr}}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:19px}
 .button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.6rem 1rem;border:1px solid transparent;border-radius:10px;text-decoration:none;font-size:.875rem;font-weight:650;line-height:1.35;transition:border-color 180ms}
 .primary{background:var(--button);color:var(--button-text)}
@@ -93,7 +101,8 @@ html[data-theme-preference="light"] .theme-menu .moon-icon{display:block}
 .portrait{display:block;width:min(100%,260px);flex:none}
 .portrait img{width:100%;height:auto;display:block}
 .hero-portrait .portrait{width:min(100%,342px)}
-.hero-portrait img,.about-portrait img{mask-image:linear-gradient(#000 0 98%,transparent 100%)}
+.hero-portrait img{mask-image:linear-gradient(#000 0 98%,transparent 100%)}
+.about-portrait img{mask-image:linear-gradient(#000 0 93%,transparent 100%)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,16px);padding-top:19px;border-top:1px solid var(--strong)}
 .stats>div{display:flex;position:relative;flex-direction:column-reverse;justify-content:center;min-width:0;background:linear-gradient(145deg,color-mix(in srgb,var(--card) 57%,var(--raised)),var(--card) 76%);border:1px solid var(--border);border-radius:14px;padding:clamp(10px,1.5vw,20px);transition:border-color 180ms}
 .stats>div:hover{border-color:var(--strong)}
@@ -111,12 +120,12 @@ html[data-theme-preference="light"] .theme-menu .moon-icon{display:block}
 .project{overflow:hidden;display:flex;flex-direction:column;transition:transform 200ms,border-color 200ms}
 .project .card-body{display:flex;flex-direction:column;flex:1}
 .project .card-links{margin-top:auto;padding-top:7px}
-.project .diagram svg{transition:transform 230ms}
+.project .diagram > svg{transition:transform 230ms}
 .project .signal{stroke-width:1.4}
 .project:is(:hover,:focus-within) .signal{stroke-dasharray:7 3}
 .project:is(:hover,:focus-within) .signal{animation:signal-flow 420ms ease-out}
 @keyframes signal-flow{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
-@media(hover:hover){.project:hover{transform:translateY(-4px)}.project:hover .diagram svg{transform:translateY(-2px)}}
+@media(hover:hover){.project:hover{transform:translateY(-4px)}.project:hover .diagram > svg{transform:translateY(-2px)}}
 :is(.button,.text-link) svg{transition:transform 180ms}
 :is(.button,.text-link):is(:hover,:focus-visible) svg{transform:translateX(2px)}
 .project:hover{border-color:var(--strong)}
@@ -125,7 +134,15 @@ html[data-theme-preference="light"] .theme-menu .moon-icon{display:block}
 .card-body>p:first-child,.card-body>h3:first-child{margin-top:0}
 .card-body h3{margin-top:8px}
 .diagram{background:radial-gradient(ellipse 84% 90% at 50% 8%,color-mix(in srgb,var(--diagram) 64%,var(--raised)),var(--diagram));padding:14px 14px 10px;border-bottom:1px solid var(--border)}
-.diagram svg{display:block;width:100%;height:auto;max-height:202px}
+.diagram > svg{display:block;width:100%;height:auto;max-height:202px}
+.visual-label{fill:var(--diagram-text);font:500 17px 'Geist Mono',monospace}
+.visual-panel{fill:var(--diagram);stroke:var(--node-border);stroke-width:1}
+.visual-accent{fill:var(--node);stroke:var(--node-border);stroke-width:1.1}
+.visual-icon{color:var(--diagram-text);fill:none;stroke:var(--diagram-text);stroke-width:1.7}
+.visual-icon svg{fill:currentColor;stroke:none}
+.visual-route,.visual-orbit,.visual-leaf{fill:none;stroke:var(--connector);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.visual-orbit{stroke-dasharray:5 5}
+.visual-leaf{stroke:var(--green)}
 .diagram figcaption{color:var(--muted);font-size:.75rem;margin-inline:10px}
 .node{fill:var(--node);stroke:var(--node-border);stroke-width:1}
 .connector{stroke:var(--connector);stroke-width:1;fill:none}
@@ -196,10 +213,19 @@ html[data-theme-preference="light"] .theme-menu .moon-icon{display:block}
   .hero-copy,.hero-portrait,.stats,.mobile-nav[open] nav{animation:arrive 260ms ease-out}
   .hero-portrait{animation-duration:330ms}
   .mobile-nav[open] nav{animation-duration:160ms}
-  @keyframes arrive{from{opacity:.96;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-  @supports(animation-timeline:view()){
-    .section{animation:arrive linear both;animation-timeline:view();animation-range:entry 10% entry 75%}
+  @supports selector(details::details-content){
+    .mobile-nav:not([open])::details-content{opacity:.94;pointer-events:none;transition:opacity 160ms ease,content-visibility 160ms allow-discrete}
   }
+  @keyframes arrive{from{opacity:.96;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+  html{scroll-behavior:smooth}
+  .motion-arrived{animation:appear-once 390ms ease-out}
+  .project.motion-arrived:nth-child(even),.stats > .motion-arrived:nth-child(even){animation-delay:60ms}
+  @keyframes appear-once{from{opacity:.94;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:transition-out 150ms ease-out both}
+  ::view-transition-new(root){animation:arrive 210ms ease-out both}
+  @keyframes transition-out{to{opacity:.94}}
+
 }
 @media(min-width:1100px){.headline{width:calc(100% + 46px)}}
 @media(max-width:1024px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -213,10 +239,10 @@ html[data-theme-preference="light"] .theme-menu .moon-icon{display:block}
   .hero-portrait .portrait{width:158px}
   .hero::before{background:radial-gradient(ellipse 76% 38% at 50% 87%,var(--hero-wall),transparent 94%)}
   .hero::after{inset:45% -12px 0;mask-image:var(--material-mask),radial-gradient(ellipse 71% 59% at 50% 65%,#000,transparent)}
-  .about-intro{grid-template-columns:1fr;gap:14px}
+  .about-intro{grid-template-columns:1fr;gap:12px}
   .about-portrait{margin-top:0}
   .about-portrait .portrait{width:175px}
   .portrait{width:160px}
   .grid{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.project:hover,.project:hover .diagram svg,:is(.button,.text-link):is(:hover,:focus-visible) svg{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.project:hover,.project:hover .diagram > svg,:is(.button,.text-link):is(:hover,:focus-visible) svg{transform:none}}

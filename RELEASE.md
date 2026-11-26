@@ -1,5 +1,19 @@
 # Portfolio 2.0 release notes
 
+## Project visuals, About and motion refinement
+
+This local candidate continues from `dca2e79` on `codex/portfolio-2.0-redesign`. About uses the supplied three-paragraph biography, an icon-led professional facts panel, and a 60/40 portrait composition. The original green-shirt image stays byte-identical. A radial backdrop and a short fade at the crop boundary integrate it with both themes. Homepage identity, education, experience, résumé and research content remain intact.
+
+The supplied project screenshots showed the root cause of the overlaps. Fixed-width center boxes and hardcoded arrow endpoints left too little space for longer labels. All 12 projects now have individually composed local SVGs on listings and case studies. Flow nodes size to their widest line with padding, stack longer labels, and stop connectors and arrowheads outside the destination box. The CareerOS and TalentIQ product previews are explicitly conceptual. IoT Smart Home uses a high-level network visual because the project record does not identify a device or sensor model. No screenshots, deployment claims, production services, project metrics or external image dependencies were added.
+
+Motion uses IntersectionObserver for one-time reveals of below-the-fold cards and entries, CSS for hover, scrolling and native cross-document view transitions where supported, and a short Web Animations API transition on committed client routes. Content renders immediately, keyboard navigation restores focus on route changes, and reduced-motion mode removes decorative animation and smooth scrolling. The mobile menu opens immediately for keyboard access and transitions briefly on close where supported.
+
+Lint, type checking, the production build and all 27 static checks passed. The 149 checked-in files match the validated export. Chrome 158 checked all 12 listing and all 12 case-study diagrams at 375, 390, 480, 768, 1024, 1280, 1440 and 1920 pixels in both themes. Chrome also verified theme persistence, keyboard navigation, browser history, scroll restoration, one-time reveals, reduced motion, the résumé and DOI/citation actions. Axe reported zero violations in 20 desktop page/theme and expanded mobile menu checks. Both npm audits reported zero known vulnerabilities.
+
+Lighthouse 13.6 recorded performance 98 on an isolated mobile run and 96 on desktop, with accessibility, best practices and SEO at 100 in both. LCP was 2.0 seconds mobile and 1.4 seconds desktop, with zero measured CLS. A concurrent mobile run scored 87 with an unattributed long task. The isolated rerun reported 0 ms total blocking time.
+
+The original résumé PDF and static GitHub Pages configuration are preserved. Public résumé distribution, AWS Professional credential verification, and production release approval remain pending. No supplied screenshots or browser chrome are included in the public export.
+
 ## Reference-matched visual refinement
 
 This candidate continues from `d04f603`. The supplied dark reference was compared directly with the final render at its original 1188 by 1324 viewport. A compact 60/40 hero, quieter typography, subtle dappled wall lighting, and low-contrast surfaces bring the rendered composition closer to the reference. The background texture is a 24 KB WebP used as an isolated lighting mask, so the texture avoids becoming the LCP element. Light mode uses a softer cool-toned treatment. The About grid places a larger portrait beside the introduction with a more restrained backdrop.

@@ -120,3 +120,17 @@ test('experience marker CSS targets only primary timeline entries', () => {
   assert.match(styles, /\.timeline\s*>\s*\.timeline-entry::?before/);
   assert.doesNotMatch(styles, /\.timeline\s+li::?before/);
 });
+
+test('each project has a distinct labelled visual shared by its case study', () => {
+  const list = readFileSync(exportedFile(base + 'projects/'), 'utf8');
+  const keys = [...list.matchAll(/data-visual="([a-z]+)"/g)].map(([, key]) => key);
+  const caseStudies = routes.filter(route => route.startsWith('projects/') && route !== 'projects/');
+  assert.equal(new Set(keys).size, caseStudies.length);
+  const caseKeys = caseStudies.map(route => {
+    const html = readFileSync(exportedFile(base + route), 'utf8');
+    const figure = html.match(/<figure class="diagram" data-visual="([a-z]+)"><svg[^>]+role="img"[^>]+aria-label="[^"]+"/);
+    assert.ok(figure, route);
+    return figure[1];
+  });
+  assert.deepEqual(new Set(caseKeys), new Set(keys));
+});

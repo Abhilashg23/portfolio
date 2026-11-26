@@ -66,8 +66,11 @@ export function SiteHeader() {
     return entries.map(([name, href]) => {
       const current = pathname.replace(/\/$/, '') === href.slice(0, -1);
       const active = current || (href !== '/' && pathname.startsWith(href));
-      return <Link key={href} href={href} aria-current={current ? 'page' : undefined} className={active ? 'active' : undefined} onClick={() => {
-        if (menu.current) menu.current.open = false;
+      return <Link key={href} href={href} aria-current={current ? 'page' : undefined} className={active ? 'active' : undefined} onClick={event => {
+        if (menu.current?.open) {
+          if (event.detail === 0) menuButton.current?.focus();
+          menu.current.open = false;
+        }
       }}>{name}</Link>;
     });
   }

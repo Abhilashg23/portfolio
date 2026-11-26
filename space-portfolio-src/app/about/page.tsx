@@ -1,19 +1,31 @@
 import Link from 'next/link';
+import { FiMapPin, FiGlobe, FiBriefcase, FiNavigation, FiBookOpen, FiMessageCircle } from 'react-icons/fi';
 import { PageIntro, ProfilePortrait, ResumeButton, SectionHeading, SocialLinks, Tags } from '@/components/site';
 import { achievements, competencies, courses, coursework, education, languages, profile, skills } from '@/content/profile';
 import { pageMetadata } from '@/content/seo';
 
 export const metadata = pageMetadata('About', 'Education, engineering interests, skills, credentials and community involvement of Abhilash G.', '/about/');
 
+const facts = [
+  { label: 'Location', value: profile.location, Icon: FiMapPin },
+  { label: 'Availability', value: 'Open to global opportunities', Icon: FiGlobe },
+  { label: 'Work preferences', value: 'On-site, hybrid and remote', Icon: FiBriefcase },
+  { label: 'Relocation', value: 'Open to international relocation', Icon: FiNavigation },
+  { label: 'Education', value: 'MCA — Cybersecurity', Icon: FiBookOpen },
+  { label: 'Languages', value: languages.join(' · '), Icon: FiMessageCircle },
+];
+
 export default function About() {
   return <>
     <div className="about-intro">
-      <PageIntro label="About" title={profile.name}>
+      <PageIntro label="About" title={profile.name + '.'}>
         <p className="focus">{profile.positioning}</p>
-        <p>I am an early-career engineering professional and MCA Cybersecurity graduate based in Bengaluru, India, with practical experience in cloud infrastructure, backend development and application deployment.</p>
-        <p>My interests lie at the intersection of software engineering, cloud computing, infrastructure automation and security. I enjoy understanding how systems work, solving technical problems and building applications that are reliable, maintainable and secure.</p>
-        <p>Through internships, academic research and independent projects, I have gained experience with AWS, Linux, Python, backend frameworks, databases, deployment workflows and applied machine learning.</p>
-        <p>I am exploring domestic and international roles in cloud engineering, DevOps, SRE, DevSecOps, cloud security and backend engineering, including remote roles and relocation. Technical research and continued learning inform how I approach practical engineering work.</p>
+        <p>I am an MCA Cybersecurity graduate based in Bengaluru, India, with hands-on experience in AWS infrastructure, backend development, application deployment and secure systems.</p>
+        <p>Through internships, academic research and independent engineering projects, I have developed practical skills in cloud computing, infrastructure automation, software engineering and cybersecurity. I enjoy solving technical challenges and building reliable, maintainable and secure applications.</p>
+        <p>I am open to global opportunities in Cloud Engineering, DevOps, SRE, DevSecOps, Cloud Security and Backend Engineering, including international relocation and remote work.</p>
+        <dl className="about-facts">{facts.map(({ label, value, Icon }) => (
+          <div key={label}><dt><Icon aria-hidden="true" />{label}</dt><dd>{value}</dd></div>
+        ))}</dl>
         <div className="actions"><ResumeButton /><Link className="text-link" href="/experience/">View experience</Link></div>
         <SocialLinks />
       </PageIntro>

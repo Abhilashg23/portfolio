@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Footer } from '@/components/site';
+import { SiteMotion } from '@/components/site-motion';
 import { SiteHeader } from '@/components/navigation';
 import { asset } from '@/content/profile';
 import './globals.css';
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <SiteHeader />
       <main id="main-content" className="shell" tabIndex={-1}>{children}</main>
       <Footer />
+      <SiteMotion />
     </body>
   </html>;
 }
