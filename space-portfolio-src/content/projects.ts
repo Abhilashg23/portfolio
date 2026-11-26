@@ -1,4 +1,4 @@
-import { social } from './profile';
+import { atomName, social } from './profile';
 import { research } from './publications';
 
 type Project = {
@@ -10,17 +10,17 @@ type Project = {
   stack: string[];
   sections?: [string, string][];
   href?: string;
-  visual?: 'lms' | 'board';
+  visual?: 'lms' | 'board' | 'network';
 };
 
 export const projects: Project[] = [
   {
-    slug: 'aws-lms-deployment', title: 'AWS LMS Deployment', category: 'Cloud Infrastructure · DevOps', status: 'Internship deployment',
+    slug: 'aws-lms-deployment', title: 'AWS LMS Deployment', category: 'Cloud infrastructure · DevOps', status: 'Internship deployment',
     summary: 'Deployed and maintained a Django learning management system on AWS, with a focus on reliable delivery, access configuration and troubleshooting.',
     stack: ['AWS', 'EC2', 'Django', 'PostgreSQL', 'Nginx'], visual: 'lms',
     sections: [
       ['Problem and objectives', 'The learning management system needed a repeatable way to run on AWS and a practical approach to diagnosing application, access and database failures.'],
-      ['My contribution', 'At Atom Trains I configured AWS and Linux resources, set up Nginx and Gunicorn, integrated PostgreSQL and supported deployment and maintenance.'],
+      ['My contribution', 'At ' + atomName + ' I configured AWS and Linux resources, set up Nginx and Gunicorn, integrated PostgreSQL and supported deployment and maintenance.'],
       ['Architecture and implementation', 'Nginx proxies inbound requests to Gunicorn, which serves Django on a Linux EC2 host. Django connects to PostgreSQL, and the wider deployment uses S3 and IAM. The diagram shows the application flow at a conceptual level.'],
       ['Troubleshooting and security', 'I investigated authentication and database failures and supported access configuration. Narrow permissions and separate credential management are important controls for this architecture.'],
       ['Testing and results', 'Deployment and maintenance involved troubleshooting the running application. Useful release checks include sign-in, database connectivity and static or media asset access. The LMS ran on AWS during the internship.'],
@@ -28,7 +28,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'careeros', title: 'CareerOS', category: 'Software Engineering · AI-Assisted Development', status: 'In development',
+    slug: 'careeros', title: 'CareerOS', category: 'Software engineering', status: 'In development',
     summary: 'A private workspace for tracking job applications, follow-ups and progress across table and Kanban views.',
     stack: ['Application tracking', 'Responsive UI', 'Automated testing', 'Codex'], visual: 'board',
     sections: [
@@ -95,9 +95,30 @@ export const projects: Project[] = [
       ['Next steps', 'Document ingestion, storage and presentation boundaries. Review data retention and access controls before publishing a detailed architecture.'],
     ],
   },
+  {
+    slug: 'drone-network-security', title: 'IoT Security Research — Drone Network Vulnerability Analysis',
+    category: 'IoT Security · Network Security · Security Research', status: 'Research project', visual: 'network',
+    summary: 'Analysed Ryze Tello network traffic with Wireshark and identified an unauthenticated, plaintext command channel.',
+    stack: ['Python', 'UDP', 'Wireshark', 'Netcat'],
+    sections: [
+      ['Scope', 'This project examined the trust boundary between a Ryze Tello drone and its controller in an authorised research setting.'],
+      ['My contribution', 'I captured network traffic and reviewed packet metadata and protocol behaviour in Wireshark to assess how the device handled command traffic.'],
+      ['Finding', 'The observed command channel used plaintext UDP and lacked application-layer authentication. The finding concerns the device and setup examined in this project.'],
+      ['Defensive considerations', 'Keep device control on a trusted network segment, limit access to that segment, and monitor for unexpected control traffic. Authenticated command handling would make controller identity verifiable.'],
+    ],
+  },
   { slug: 'talentiq', title: 'TalentIQ', category: 'Backend Engineering · Applied ML', status: 'Project archive', summary: 'A recruitment analytics application with résumé parsing and candidate analysis.', stack: ['Flask', 'MySQL', 'Scikit-learn'], href: social.GitHub + '/TalentIQ' },
-  { slug: 'leaf-disease-detection', title: 'Leaf Disease Detection', category: 'Applied ML · Computer Vision', status: 'Academic project', summary: 'A TensorFlow CNN for leaf image classification, integrated with a Flask interface.', stack: ['Python', 'TensorFlow', 'Flask'], href: social.GitHub + '/leaf-disease-detection' },
+  { slug: 'leaf-disease-detection', title: 'Leaf Disease Detection System', category: 'Machine Learning · Computer Vision', status: 'Academic project', summary: 'Developed a TensorFlow CNN for leaf image classification and connected the trained model to a Flask interface for application-level predictions.',
+    stack: ['Python', 'TensorFlow', 'CNN', 'Flask'], href: social.GitHub + '/leaf-disease-detection',
+    sections: [
+      ['Objective', 'Classify leaf images through a simple application interface.'],
+      ['Implementation', 'I trained a convolutional neural network and integrated model inference into Flask. The interface accepts a leaf image and displays the predicted class.'],
+      ['Evaluation', 'The project repository records 91.34% training accuracy and 89.21% validation accuracy for InceptionV3. The held-out split, class distribution and evaluation protocol need further documentation before these figures can support a broader performance claim.'],
+    ],
+  },
   { slug: 'edu-morph', title: 'Edu-Morph', category: 'Software Engineering · Hackathon', status: 'Hackathon project', summary: 'An adaptive learning prototype built at SRUJANA 2025.', stack: ['Flask', 'Machine learning', 'JavaScript'], href: social.GitHub + '/Srujana_hackathon_Edu-Morph' },
+  { slug: 'stock-data-analysis', title: 'Stock Data Analysis', category: 'Data Analysis', status: 'Project record', summary: 'An exploratory project focused on stock market data.', stack: [] },
+  { slug: 'iot-smart-home', title: 'IoT Smart Home', category: 'Internet of Things', status: 'Project record', summary: 'A project exploring connected devices in a smart home setting.', stack: [] },
   { slug: 'ipl-sparse-matrix', title: 'Sparse Matrix for IPL Data', category: 'Software Engineering · Data Structures', status: 'Academic project', summary: 'A linked-list sparse matrix implementation in Java for IPL data.', stack: ['Java', 'Data structures'], href: social.GitHub + '/Linked_List_DSA' },
 ];
 

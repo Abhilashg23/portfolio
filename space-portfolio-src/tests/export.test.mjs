@@ -9,7 +9,7 @@ const origin = 'https://abhilashg23.github.io';
 const routes = [
   '', 'about/', 'experience/', 'projects/', 'publications/', 'resume/', 'contact/',
   ...['aws-lms-deployment', 'careeros', 'smart-campus', 'firewall-configuration',
-    'arecanut-detection', 'vehicle-routing-research', 'serverless-traffic-tracker'].map(slug => 'projects/' + slug + '/'),
+    'arecanut-detection', 'vehicle-routing-research', 'serverless-traffic-tracker', 'drone-network-security', 'leaf-disease-detection'].map(slug => 'projects/' + slug + '/'),
 ];
 
 function exportedFile(pathname) {
@@ -39,6 +39,6 @@ test('404, indexability assets and approved PDF', () => {
   assert.match(readFileSync(join(out, '404.html'), 'utf8'), /Page not found/);
   assert.match(readFileSync(join(out, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/abhilashg23.github.io\/portfolio\/sitemap.xml/);
   assert.equal((readFileSync(join(out, 'sitemap.xml'), 'utf8').match(/<loc>/g) ?? []).length, routes.length);
-  assert.equal(readFileSync(join(out, 'resume/Abhilash_G_Resume.pdf')).subarray(0, 5).toString(), '%PDF-');
+  assert.equal(readFileSync(join(out, 'resume/Abhilash_G_Resume_2026.pdf')).subarray(0, 5).toString(), '%PDF-');
   assert.ok(!readdirSync(out).includes('videos'));
 });

@@ -1,4 +1,4 @@
-export function ArchitectureDiagram({ kind }: { kind: 'lms' | 'board' }) {
+export function ArchitectureDiagram({ kind }: { kind: 'lms' | 'board' | 'network' }) {
   return (
     <figure className="diagram">
       {kind === 'lms' ? (
@@ -7,6 +7,13 @@ export function ArchitectureDiagram({ kind }: { kind: 'lms' | 'board' }) {
           <circle cx="353" cy="83" r="3" className="junction" />
           <g className="node"><rect x="31" y="62" width="86" height="42" rx="7" /><rect x="162" y="52" width="156" height="62" rx="7" /><rect x="372" y="25" width="83" height="42" rx="7" /><rect x="372" y="99" width="83" height="42" rx="7" /></g>
           <g className="diagram-text" textAnchor="middle"><text x="74" y="88">DNS</text><text x="240" y="79">EC2</text><text x="240" y="98" className="diagram-small">Django · Nginx</text><text x="414" y="51">S3</text><text x="414" y="125">Postgres</text></g>
+        </svg>
+      ) : kind === 'network' ? (
+        <svg viewBox="0 0 480 166" role="img" aria-label="Conceptual research network showing a controller and a test device with an observation path to Wireshark">
+          <path className="connector" d="M140 55h200m-100 0v52" />
+          <circle cx="240" cy="55" r="3" className="junction" />
+          <g className="node"><rect x="26" y="34" width="114" height="42" rx="7"/><rect x="340" y="34" width="114" height="42" rx="7"/><rect x="164" y="107" width="152" height="37" rx="7"/></g>
+          <g className="diagram-text" textAnchor="middle"><text x="83" y="60">Controller</text><text x="397" y="60">Test device</text><text x="240" y="130">Packet analysis</text></g>
         </svg>
       ) : (
         <svg viewBox="0 0 480 166" role="img" aria-label="Illustrative CareerOS application board with Applied, Interview and Offer columns">
@@ -18,7 +25,7 @@ export function ArchitectureDiagram({ kind }: { kind: 'lms' | 'board' }) {
           <path className="connector" d="M155 81h38m-38 6h24m-24 25h48m-48 6h19m81-37h48m-48 6h30m-30 25h36m-36 6h28m73-37h42m-42 6h20M58 91h35m-35 10h25" />
         </svg>
       )}
-      <figcaption>{kind === 'lms' ? 'Conceptual architecture' : 'Conceptual interface'}</figcaption>
+      <figcaption>{kind === 'board' ? 'Conceptual interface' : 'Conceptual architecture'}</figcaption>
     </figure>
   );
 }

@@ -1,5 +1,23 @@
 # Portfolio 2.0 release notes
 
+## Visual refinement and résumé integration
+
+The follow-up release builds on `a99205c` on `codex/portfolio-2.0-redesign`. The homepage has a tighter 62/38 hero, lighter typography, green availability text, a compact theme control and a borderless portrait aligned to the statistics separator. The screenshot attachments were unavailable. The written specification guided the changes, and the rendered dark, light and mobile layouts were reviewed directly.
+
+The updated shirt-only portrait was cropped from the original photo and its existing on-device subject mask. It preserves the original pose and facial detail, and excludes the jeans. The exports are transparent 400px and 720px WebP variants, about 25 KB and 52 KB.
+
+The supplied Desktop résumé is byte-identical to the prior attachment and is now served as `/portfolio/resume/Abhilash_G_Resume_2026.pdf`. PDFium rendered the page successfully. The local site links to viewing and downloading from the dedicated Resume page. Its original phone number and email are in the PDF. Confirm public access before any deployment. Confirm whether the BCA CGPA should be 7.32 or 7.44. The portfolio page leaves the grade blank.
+
+The About page now uses the résumé positioning, exact education dates, language proficiency, coursework and competency lists. The internship display uses aTom Trains, the employer’s public branding, and Project Intern at Hrutha Technologies. RDS, Route 53, Docker-based CI/CD and monitoring claims remain outside the experience copy pending project evidence. The course records retain their issuing organisations. AWS Certified DevOps Engineer – Professional remains pending an official verification URL or exam credential. [aTom Trains public company profile](https://in.linkedin.com/company/atommtrains)
+
+The Projects page includes a defensive summary and conceptual network diagram for the drone research, a separate Leaf Disease Detection case study, and brief records for Stock Data Analysis and IoT Smart Home. Technical details for the two brief records still need source evidence. The leaf project records 91.34% training and 89.21% validation accuracy for InceptionV3, with evaluation protocol details still needed. The research page now supports copying the DOI and citation, and provides direct Paper and Zenodo links. Medium content was retained. [Leaf project accuracy record](https://github.com/Abhilashg23/leaf-disease-detection/blob/HEAD/Accuracy.txt)
+
+Final checks passed for lint, TypeScript, production export and 17 static tests. Chrome 158 validated eight responsive widths across eight pages, keyboard and theme controls, PDF links, and both copy actions. Axe reported zero violations across 16 page-and-theme runs. Lighthouse 13.6 recorded mobile performance 100 and desktop performance 99, with accessibility, best practices and SEO at 100 in both. LCP measured 1.2 s on mobile and 0.9 s on desktop. Both npm dependency audit scopes reported zero known vulnerabilities. The social URLs match the supplied destinations. Live checks of LinkedIn, Medium and LeetCode remain limited by access restrictions.
+
+GitHub Pages remains configured to serve `main` from the repository root. The follow-up artifact is local and the existing workflow files are preserved. The local candidate awaits public résumé consent and explicit deployment approval.
+
+## Initial redesign baseline
+
 The local candidate is on `codex/portfolio-2.0-redesign`, based on `dadf9e4` from the existing GitHub repository. The branch and generated artifact are for review. Production remains on GitHub Pages with HTTPS enforcement and the existing `main` branch root as the source.
 
 ## Repository audit

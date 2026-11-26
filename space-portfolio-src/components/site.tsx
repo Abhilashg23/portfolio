@@ -7,6 +7,7 @@ import { asset, experience, profile, resume, social } from '@/content/profile';
 import { articles, publication, research } from '@/content/publications';
 import { projectPath, projects } from '@/content/projects';
 import { ArchitectureDiagram } from './diagrams';
+import { CopyButton } from './copy-button';
 
 const icons = { GitHub: SiGithub, LinkedIn: FaLinkedinIn, Medium: SiMedium, LeetCode: SiLeetcode, Email: FiMail };
 
@@ -17,21 +18,23 @@ export function SocialLinks({ labeled = false }: { labeled?: boolean }) {
   })}</ul>;
 }
 
-export function ResumeButton({ primary = false }: { primary?: boolean }) {
-  return <a className={'button ' + (primary ? 'primary' : 'secondary')} href={resume} download><FiArrowDown aria-hidden="true" /> Download Resume</a>;
+export function ResumeButton({ primary = false, label = 'Download Resume' }: { primary?: boolean; label?: string }) {
+  return <a className={'button ' + (primary ? 'primary' : 'secondary')} href={resume} download><FiArrowDown aria-hidden="true" /> {label}</a>;
 }
 
 export function ProfilePortrait({ priority = false }: { priority?: boolean }) {
   return <picture className="portrait">
-    <source type="image/webp" srcSet={asset('/images/profile/abhilash-portrait-small.webp') + ' 320w, ' + asset('/images/profile/abhilash-portrait.webp') + ' 640w'} sizes="(max-width: 680px) 180px, 256px" />
-    {/* The responsive sources are encoded at build time as fixed, static assets. */}
-    <img src={asset('/images/profile/abhilash-portrait.jpg')} alt="Abhilash G wearing a white polo shirt and black cap" width="640" height="800" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
+    <img src={asset('/images/profile/abhilash-portrait.webp')}
+      srcSet={asset('/images/profile/abhilash-portrait-small.webp') + ' 400w, ' + asset('/images/profile/abhilash-portrait.webp') + ' 720w'}
+      sizes={priority ? '(max-width: 680px) 158px, (max-width: 1024px) 33vw, 360px' : '(max-width: 680px) 160px, 260px'}
+      alt="Abhilash G smiling in a white polo shirt and black cap" width="720" height="923"
+      loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
   </picture>;
 }
 
 export function Hero() {
   return <section className="hero" aria-labelledby="hero-name">
-    <div>
+    <div className="hero-copy">
       <p className="availability"><span aria-hidden="true" />Open to opportunities</p>
       <h1 id="hero-name">{profile.name}.</h1>
       <p className="headline">{profile.headline}</p>
@@ -39,12 +42,12 @@ export function Hero() {
       <p className="intro">{profile.introduction}</p>
       <div className="actions">
         <Link className="button primary" href="/projects/">Explore my work <FiArrowUpRight aria-hidden="true" /></Link>
-        <ResumeButton />
+        <ResumeButton label="Resume" />
       </div>
       <div className="hero-meta"><SocialLinks /><span className="location"><FiMapPin aria-hidden="true" />{profile.location}</span></div>
       <p className="relocation">{profile.relocation}</p>
     </div>
-    <ProfilePortrait priority />
+    <div className="hero-portrait"><ProfilePortrait priority /></div>
   </section>;
 }
 
@@ -63,6 +66,7 @@ export function Stats() {
 }
 
 export function Tags({ values }: { values: readonly string[] }) {
+  if (!values.length) return null;
   return <ul className="tags">{values.map(value => <li key={value}>{value}</li>)}</ul>;
 }
 
@@ -101,8 +105,8 @@ export function ResearchCard({ full = false }: { full?: boolean }) {
     {full && <p>{research.affiliation}</p>}
     <p>{research.description}</p>
     {full && <Tags values={research.keywords} />}
-    <div className="card-links"><a href={research.href} className="text-link">Read preprint <FiArrowUpRight aria-hidden="true" /></a>
-      {full && <><a href={research.record}>Zenodo record</a><a href={research.allVersions}>All versions</a></>}
+    <div className="card-links"><a href={research.href} className="text-link">Read Paper <FiArrowUpRight aria-hidden="true" /></a>
+      {full && <><a className="text-link" href={research.record}>View on Zenodo</a><a className="text-link" href={research.allVersions}>All versions</a><CopyButton label="Copy DOI" value={research.doi} /><CopyButton label="Copy Citation" value={research.authors.join(" and ") + " (2025). " + research.title + ". Zenodo. " + research.href} /></>}
     </div>
     <p className="metadata doi">DOI {research.doi}</p>
   </article>;
@@ -133,7 +137,7 @@ export function Footer() {
       <div><Link href="/" className="wordmark" aria-label="Abhilash G home">AG<span>.</span></Link><p>{profile.name} · {profile.focus}</p></div>
       <SocialLinks />
     </div>
-    <nav className="footer-nav" aria-label="Footer"><Link href="/projects/">Work</Link><Link href="/about/">About</Link><Link href="/experience/">Experience</Link><Link href="/publications/">Publications</Link><Link href="/contact/">Contact</Link><a href={resume} download>Download Resume</a></nav>
+    <nav className="footer-nav" aria-label="Footer"><Link href="/projects/">Work</Link><Link href="/about/">About</Link><Link href="/experience/">Experience</Link><Link href="/publications/">Publications</Link><Link href="/contact/">Contact</Link><Link href="/resume/">Resume</Link></nav>
     <div className="footer-bottom"><span>© {new Date().getUTCFullYear()} {profile.name}</span><span>Designed and built with a focus on simplicity, security and reliability.</span></div>
   </div></footer>;
 }
