@@ -28,7 +28,7 @@ export function ProfilePortrait({ priority = false }: { priority?: boolean }) {
   return <picture className="portrait">
     <img src={asset('/images/profile/abhilash-green-760.webp')}
       srcSet={asset('/images/profile/abhilash-green-400.webp') + ' 400w, ' + asset('/images/profile/abhilash-green-760.webp') + ' 760w'}
-      sizes={priority ? '(max-width: 680px) 158px, (max-width: 1024px) 33vw, 370px' : '(max-width: 680px) 160px, 260px'}
+      sizes={priority ? '(max-width: 680px) 158px, (max-width: 1024px) 33vw, 342px' : '(max-width: 680px) 175px, 340px'}
       alt="Abhilash G smiling in a light green collared shirt" width="760" height="1013"
       loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
   </picture>;

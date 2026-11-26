@@ -17,7 +17,7 @@ export default function About() {
         <div className="actions"><ResumeButton /><Link className="text-link" href="/experience/">View experience</Link></div>
         <SocialLinks />
       </PageIntro>
-      <ProfilePortrait />
+      <div className="about-portrait"><ProfilePortrait /></div>
     </div>
     <section className="section"><SectionHeading title="Education" /><div className="grid">{education.map(item => <article className="card card-body" key={item.title}><p className="metadata">{item.period}</p><h3>{item.title}</h3><p>{item.institution}</p><p>{item.detail}</p></article>)}</div></section>
     <section className="section" id="skills"><SectionHeading title="Technical skills" /><div className="grid">{skills.map(({ title, groups }) => <article className="card card-body" key={title}><h3>{title}</h3>{groups.map(group => <div className="skill-group" key={group.level}><p className="metadata">{group.level}</p><Tags values={group.skills} /></div>)}</article>)}</div></section>

@@ -1,5 +1,15 @@
 # Portfolio 2.0 release notes
 
+## Reference-matched visual refinement
+
+This candidate continues from `d04f603`. The supplied dark reference was compared directly with the final render at its original 1188 by 1324 viewport. A compact 60/40 hero, quieter typography, subtle dappled wall lighting, and low-contrast surfaces bring the rendered composition closer to the reference. The background texture is a 24 KB WebP used as an isolated lighting mask, so the texture avoids becoming the LCP element. Light mode uses a softer cool-toned treatment. The About grid places a larger portrait beside the introduction with a more restrained backdrop.
+
+The portrait was re-exported from the same green-shirt photo with a more conservative alpha fringe. Original face, hair, expression, skin tone and shirt pixels remain the source. The waist crop and borderless alignment are preserved. The reference uses a different photo and three metrics. This candidate keeps the current green-shirt crop, four verified metrics, expanded navigation, project technologies and case-study actions. The other two screenshots mentioned in the brief were unavailable, so before-and-after comparisons use the prior local homepage and About captures.
+
+Lint, TypeScript, production build and all 26 static export tests passed. The 149 checked-in static files matched the locally tested export byte for byte. Chrome 158 validated all eight responsive test widths, tours of internal pages, keyboard and reduced-motion behavior, theme persistence, timelines and chips, résumé actions, research copy actions, removed routes, and the custom 404 under `/portfolio/`. Axe found zero violations across 20 desktop page/theme and expanded mobile menu checks. Final Lighthouse performance was 99 mobile and 96 desktop, with accessibility, best practices and SEO at 100 in both presets. LCP measured 1.7 seconds mobile and 1.3 seconds desktop, with zero CLS in both. Both npm audit scopes found zero known vulnerabilities.
+
+The supplied résumé PDF and existing GitHub Pages configuration are preserved. Public résumé access, AWS Professional credential verification, and explicit production release approval remain pending.
+
 ## International refinement
 
 This local update continues from `016bf7c` on `codex/portfolio-2.0-redesign`. The homepage uses the new international availability language, calls out DevSecOps, and displays 10+ projects based on 12 distinct entries. Planetary Defense Early Warning System has a case study based on the existing Hrutha Technologies internship record. Seven projects appear in the featured grid. CareerOS still says In development. The shared education record now displays the confirmed **7.32/10 BCA CGPA** on About and Resume, alongside the **8.20/10 MCA CGPA**.
