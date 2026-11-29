@@ -2,4 +2,4 @@
 :HL["/portfolio/fonts/inter.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"about","h":64,"c":"$Q2"}]]
-0:{"b":"y7EG8DWRFINSgIUoJk5sq","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"dA1EkpZ6UzVy-t48Xqz3R","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

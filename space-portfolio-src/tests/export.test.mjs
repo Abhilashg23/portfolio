@@ -40,7 +40,9 @@ for (const route of routes) {
 }
 
 test('404, indexability assets and local résumé PDF', () => {
-  assert.match(readFileSync(join(out, '404.html'), 'utf8'), /Page not found/);
+  const notFound = readFileSync(join(out, '404.html'), 'utf8');
+  assert.match(notFound, /<title>Page not found \| Abhilash G<\/title>/);
+  assert.match(notFound, /<meta name="robots" content="noindex"/);
   assert.match(readFileSync(join(out, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/abhilashg23.github.io\/portfolio\/sitemap.xml/);
   assert.equal((readFileSync(join(out, 'sitemap.xml'), 'utf8').match(/<loc>/g) ?? []).length, routes.length);
   assert.equal(readFileSync(join(out, 'resume/Abhilash_G_Resume_2026.pdf')).subarray(0, 5).toString(), '%PDF-');

@@ -1,5 +1,34 @@
 # Portfolio 2.0 release notes
 
+## Production readiness audit
+
+**Status: technically validated local candidate. Public release on hold.** This audit starts from `b4ed9e7` on `codex/portfolio-2.0-redesign`. The approved design, content, portrait, illustrations and résumé remain intact. The custom 404 now has a descriptive document title while retaining `noindex`. The tracked Finder `.DS_Store` was excluded from the candidate tree.
+
+### Export and privacy
+
+The repository produces a static Next.js export for `/portfolio/`. The 149 checked-in artifact files match the audited export. Filename, file-format and targeted credential-pattern checks found no environment files, logs, source maps, key files, raw portrait, application database or private application records. The sole PDF in the export is the supplied one-page résumé. It renders and remains byte-identical to the local source and previous candidate. SHA-256 is `c54b2fe1a83b3d13f14bf59a18601ce382fac787491aca2ee58e1806ba6d7644`.
+
+**Both public distribution of that exact PDF and production release require explicit approval before any push.** The résumé contains contact information. This branch tracks the PDF both in the source tree and at the Pages path, so even pushing to a branch on the public repository can disclose it. The current build is an approved-design local review artifact, not an approved public distribution package.
+
+### Links and production configuration
+
+All five linked project repositories are public and responded. GitHub, the Zenodo record, both DOI destinations and the linked course records responded. The System Weakness publication and featured article were independently navigable through the web index. Direct checks for LinkedIn, the Medium profile and LeetCode were limited by their platforms or network. The mail link was checked locally without sending a message. CareerOS remains In development, education shows 8.20/10 and 7.32/10, and the AWS Professional credential stays outside the verified course list.
+
+GitHub's Pages API reports branch publishing from `main:/` with enforced HTTPS. The built revision and remote main head both resolved to `dadf9e418f5a477226fc47e0815ebaba1936949e` at audit time. Pages uses its managed branch-publishing workflow. The nested template workflow is outside the repository-root Actions directory and does not deploy this site. The committed root contains `.nojekyll` and the exported routes and assets. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+### Final validation
+
+Lint, TypeScript checking, the production build and all 27 static export tests passed. Chrome 158 checked 19 canonical pages and the custom 404 at eight widths in both themes. The all-page audit verified titles, descriptions, canonical and Open Graph metadata, the favicon, sharing image, robots file, and sitemap. Geometry checks covered all 12 listing and 12 case-study diagrams. Navigation, Back to Home, route history, scroll restoration, motion, reduced motion, theme persistence, PDF preview and download, and DOI/citation controls passed. Axe reported zero violations across 80 page/theme/viewport checks and four expanded mobile menu checks.
+
+Lighthouse performance was 98 mobile and 96 desktop. Accessibility, Best Practices and SEO scored 100 in both presets. LCP was 2.0 seconds on mobile and 1.4 seconds on desktop, with zero measured CLS. Both npm audit scopes reported zero known vulnerabilities.
+
+### Deployment and rollback
+
+1. Obtain explicit approval to publish the exact résumé PDF above and to release this candidate. If the approved PDF changes, update it through the normal review flow and rerun the PDF and export checks before publishing.
+2. Reconfirm the production build revision in Pages and record it as the immediate rollback point. Run `./deploy.sh`, confirm the checked-in root matches the export, and retain the `.nojekyll` file.
+3. After both approvals, use the normal GitHub review flow to publish the audited candidate to `main`. Keep the existing Pages source and HTTPS settings. Wait for the managed Pages deployment to finish and verify the deployed revision.
+4. Smoke-test the production homepage, a case-study deep link and refresh, themes, favicon, sitemap, custom 404, public résumé view/download and DOI link. If a material regression appears, revert the release PR through a rollback PR. For a single or squash commit, use `git revert <release-commit>`. For a release merge commit, use `git revert -m 1 <release-merge-sha>`. Preserve intervening unrelated changes. After the rollback deployment completes, verify that the restored static content matches the recorded pre-release baseline and repeat smoke checks.
+
 ## Project visuals, About and motion refinement
 
 This local candidate continues from `dca2e79` on `codex/portfolio-2.0-redesign`. About uses the supplied three-paragraph biography, an icon-led professional facts panel, and a 60/40 portrait composition. The original green-shirt image stays byte-identical. A radial backdrop and a short fade at the crop boundary integrate it with both themes. Homepage identity, education, experience, résumé and research content remain intact.
