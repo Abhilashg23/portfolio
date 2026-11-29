@@ -1,12 +1,8 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+module.exports = {
   devIndicators: false,
   output: 'export',
-  images: {
-    unoptimized: true,
-  },
+  trailingSlash: true,
+  images: { unoptimized: true },
   basePath: '/portfolio',
-}
-
-module.exports = nextConfig
-
+};
